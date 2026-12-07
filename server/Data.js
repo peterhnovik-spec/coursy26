@@ -39,7 +39,7 @@ Data.prototype.pollExists = function (pollId) {
 Data.prototype.createPoll = function(pollId, lang="en") {
   if (!this.pollExists(pollId)) {
     let poll = {};
-    poll.lang = lang; 
+    poll.lang = lang;  
     poll.questions = questions;
     poll.answers = [];
     poll.participants = [];
@@ -56,13 +56,24 @@ Data.prototype.getPoll = function(pollId) {
   }
   return {};
 }
+Data.prototype.participateInPoll = function(pollId, name, participantId) {
 
-Data.prototype.participateInPoll = function(pollId, name) {
-  console.log("participant will be added to", pollId, name);
   if (this.pollExists(pollId)) {
-    this.polls[pollId].participants.push({name: name, answers: []})
+    const participants = this.polls[pollId].participants;
+
+    for (const participant of participants) {
+      if (participant.id === participantId) {
+        return;
+      }
+    }
+
+    participants.push({
+      id: participantId,
+      name: name,
+      answers: {}
+    });
   }
-}
+};
 
 Data.prototype.getParticipants = function(pollId) {
   const poll = this.polls[pollId];
