@@ -25,7 +25,7 @@ function sockets(io, socket, data, staticData) {
   });
 
   socket.on('participateInPoll', function(d) {
-    data.participateInPoll(d.pollId, d.name);
+    data.participateInPoll(d.pollId, d.name, d.participantId);
     io.to(d.pollId).emit('participantsUpdate', data.getParticipants(d.pollId));
   });
   socket.on('startPoll', function(pollId) {
