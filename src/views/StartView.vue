@@ -1,35 +1,71 @@
 <template>
-  <header>
-    <div v-bind:class="['hamburger', {'close': !hideNav}]" 
-         v-on:click="toggleNav">
-    </div>
-    <div class="logo">
-      <img src="/img/logo.png">
-      Coursy course polling tool 
-      <img src="../assets/logo.svg">
-    </div>
-  </header>
-  <ResponsiveNav v-bind:hideNav="hideNav">
-    <button v-on:click="switchLanguage">
-      {{ uiLabels.changeLanguage }}
-    </button>
-    <router-link to="/create/">
-      {{ uiLabels.createPoll }}
-    </router-link>
-    <a href="">
-      {{ uiLabels.about }}
-    </a>
-    <a href="">FAQ</a>
-  </ResponsiveNav>
-  <h1>{{ uiLabels["sales-pitch"] }}</h1>
-  <h2>{{ uiLabels.subHeading }}</h2>
-  <label>
-    Write poll id: 
-    <input type="text" v-model="newPollId">
-  </label>
-  <router-link v-bind:to="'/lobby/' + newPollId">
-    {{ uiLabels.participatePoll }}
-  </router-link>
+  <div class="start-layout">
+    <aside class="brand-panel">
+      <header class="brand-header">
+        <button
+          class="menu-toggle"
+          type="button"
+          :aria-expanded="!hideNav"
+          aria-label="Meny"
+          @click="toggleNav"
+        >
+          {{ hideNav ? '☰' : '✕' }}
+        </button>
+
+        <div>
+          <p class="brand-name">UPPSALA UNIVERSITET</p>
+          <p class="brand-subtitle">INGENJÖRSVETENSKAP</p>
+        </div>
+      </header>
+
+      <ResponsiveNav :hideNav="hideNav">
+        <button type="button" @click="switchLanguage">
+          {{ uiLabels.changeLanguage }}
+        </button>
+
+        <router-link to="/create/">
+          {{ uiLabels.createPoll }}
+        </router-link>
+
+        <a href="">{{ uiLabels.about }}</a>
+        <a href="">FAQ</a>
+      </ResponsiveNav>
+
+      <p class="brand-message">
+        Hitta riktningen som passar just dig.
+      </p>
+    </aside>
+
+    <main class="content-panel">
+      <div class="intro">
+        <p class="eyebrow">UTBILDNINGSGUIDEN</p>
+
+        <h1>{{ uiLabels['sales-pitch'] }}</h1>
+
+        <p class="intro-description">
+          {{ uiLabels.subHeading }}
+        </p>
+
+        <div class="join-poll">
+          <label for="poll-id">Write poll id:</label>
+
+          <input
+            id="poll-id"
+            v-model="newPollId"
+            type="text"
+          >
+
+          <router-link
+              class="button"
+              :to="'/lobby/' + newPollId"
+          >
+            {{ uiLabels.participatePoll }}
+            <span aria-hidden="true">→</span>
+          </router-link>
+        </div>
+      </div>
+    </main>
+  </div>
 </template>
 
 <script>
@@ -71,54 +107,109 @@ export default {
   }
 }
 </script>
+
+
 <style scoped>
-  header {
-    background-color: gray;
-    width: 100%;
-    display: grid;
-    grid-template-columns: 2em auto;
-  }
-  .logo {
-    text-transform: uppercase;
-    letter-spacing: 0.25em;
-    font-size: 2.5rem;
-    color: white;
-    padding-top:0.2em;
-  }
-  .logo img {
-    height:2.5rem;
-    vertical-align: bottom;
-    margin-right: 0.5rem; 
-  }
-  .hamburger {
-    color:white;
-    width:1em;
-    display: flex;
-    align-items: center;
-    justify-content: left;
-    padding:0.5rem;
-    top:0;
-    left:0;
-    height: 2rem;
-    cursor: pointer;
-    font-size: 1.5rem;
+.start-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 100vh;
+}
+
+.brand-panel {
+  display: flex;
+  flex-direction: column;
+  padding: 3rem;
+  background-color: var(--theme-bg-color);
+  color: var(--theme-fg-color);
+}
+
+.brand-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.brand-name {
+  font-family: 'Source Serif 4', Georgia, serif;
+  font-size: 1.5rem;
+}
+
+.brand-subtitle {
+  margin-top: 0.25rem;
+  font-size: 0.75rem;
+}
+
+.brand-message {
+  margin-top: auto;
+  padding-top: 3rem;
+  font-family: 'Source Serif 4', Georgia, serif;
+  font-size: 1.4375rem;
+}
+
+.menu-toggle {
+  display: none;
+  border: none;
+  background: none;
+  color: inherit;
+  font-size: 1.5rem;
+  cursor: pointer;
+}
+
+.content-panel {
+  padding: 6rem 3rem;
+}
+
+.intro {
+  max-width: 34.5rem;
+  margin: 0 auto;
+}
+
+.eyebrow {
+  margin-bottom: 1.5rem;
+  color: var(--theme-bg-color);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.125rem;
+}
+
+.intro-description {
+  margin-top: 1.5rem;
+  color: #656565;
+  font-size: 1.0625rem;
+  line-height: 1.4;
+}
+
+.join-poll {
+  display: grid;
+  gap: 1rem;
+  margin-top: 3rem;
+}
+
+.join-poll input {
+  width: 100%;
+  padding: 1rem;
+  border: 1px solid #d8d8d8;
+  border-radius: 0.5rem;
+}
+
+@media (max-width: 50rem) {
+  .start-layout {
+    grid-template-columns: 1fr;
   }
 
-@media screen and (max-width:50em) {
-  .logo {
-    font-size: 5vw;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+  .brand-panel,
+  .content-panel {
+    padding: 1.5rem;
   }
-  .hamburger::before {
-    content: "☰";
+
+  .menu-toggle {
+    display: block;
   }
-  .close::before {
-    content: "✕";
-  }
-  .hide {
-    left:-12em;
+
+  h1 {
+    font-size: 2.5rem;
   }
 }
 </style>
