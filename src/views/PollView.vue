@@ -1,10 +1,9 @@
 <template>
-  <div>
-    {{pollId}}
-    <QuestionComponent v-bind:question="question"
-              v-on:answer="submitAnswer($event)"/>
-    <hr>
-    <span>{{submittedAnswers}}</span>
+  <div class="poll-page">
+    <QuestionComponent
+      v-bind:question="question"
+      v-on:answer="submitAnswer($event)"
+    />
   </div>
 </template>
 
@@ -53,3 +52,13 @@ beforeUnmount: function () {
   }
 }
 </script>
+
+
+<style scoped>
+.poll-page {
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: 2rem;
+  line-height: 1.5;
+}
+</style>
