@@ -34,8 +34,8 @@ export default {
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
-  flex-shrink: 0;
-  width: 9rem;
+  flex: 1;
+  min-width: 0;
   text-align: center;
 }
 
