@@ -50,12 +50,23 @@ Data.prototype.getPoll = function(pollId) {
   return {};
 }
 
-Data.prototype.participateInPoll = function(pollId, name) {
-  console.log("participant will be added to", pollId, name);
+Data.prototype.participateInPoll = function(pollId, name, participantId) {
   if (this.pollExists(pollId)) {
-    this.polls[pollId].participants.push({name: name, answers: []})
+    const participants = this.polls[pollId].participants;
+
+    for (const participant of participants) {
+      if (participant.id === participantId) {
+        return;
+      }
+    }
+
+    participants.push({
+      id: participantId,
+      name: name,
+      answers: {}
+    });
   }
-}
+};
 
 Data.prototype.getParticipants = function(pollId) {
   const poll = this.polls[pollId];
