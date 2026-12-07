@@ -1,14 +1,14 @@
 <template>
-<div class="wrapper">
-  <div class="bar-container" v-for="(item, index) in labels" v-bind:key="'a' + index">
-    <div class="bar" v-bind:style="{height: (data?.[item]||0) + 'px'}">
-      <span> {{ data?.[item]||0 }} </span>
-    </div>
-    <div class="label"> 
-      {{ item }}
+  <div class="wrapper">
+    <div class="bar-container" v-for="(item, index) in labels" v-bind:key="'a' + index">
+      <div class="bar" v-bind:style="{ height: (data?.[item] || 0) * 2 + 'rem' }">
+        <span> {{ data?.[item] || 0 }} </span>
+      </div>
+      <div class="label">
+        {{ item }}
+      </div>
     </div>
   </div>
-</div>
 </template>
 
 <script>
@@ -23,53 +23,42 @@ export default {
 
 <!-- Add "scoped" attribute to limit CSS to this component only -->
 <style scoped>
+.wrapper {
+  display: flex;
+  gap: 1rem;
+  padding-top: 2rem;
+  overflow-x: auto;
+}
 
 .bar-container {
-  display: inline-block;
-  width: 50px;
-  vertical-align: bottom;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  flex-shrink: 0;
+  width: 9rem;
+  text-align: center;
+}
+
+.bar {
   position: relative;
+  background-color: var(--theme-bg-color);
+  border-radius: 0.5rem 0.5rem 0 0;
 }
 
 .bar span {
-  position: relative;
-  top: -1.2em;
-}
-
-.bar-container .bar {
-  background-color: red;
-}
-.bar-container:nth-child(n) .bar {
-  background-color:red;
-  color: red;
-}
-.bar-container:nth-child(2n) .bar {
-  background-color:blue;
-  color: blue;
-}
-.bar-container:nth-child(3n) .bar {
-  background-color:teal;
-  color: teal;
-}
-.bar-container:nth-child(4n) .bar {
-  background-color:purple;
-  color: purple;
-}
-.bar-container:nth-child(5n) .bar {
-  background-color:yellow;
-  color: yellow;
-}
-.bar-container .label {
   position: absolute;
-  width:20em;
-  text-align: right;
-  transform: translateX(-18em) rotate(-45deg);
-  transform-origin: right top;
-  font-size: 0.8em;
-  color: black;
+  top: -1.75rem;
+  left: 0;
+  width: 100%;
+  color: var(--foreground-color);
 }
 
-.wrapper {
-  padding:3em;
+.label {
+  height: 8rem;
+  margin-top: 0.75rem;
+  overflow-y: auto;
+  overflow-wrap: anywhere;
+  font-size: 0.875rem;
+  line-height: 1.4;
 }
 </style>

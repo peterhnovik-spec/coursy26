@@ -1,8 +1,11 @@
 <template>
   <div>
-    {{pollId}}
+    <h1>Delta i omröstningen</h1>
     <div v-if="!joined">
-      <input type="text" v-model="userName">
+      <label>
+        Ditt namn
+        <input type="text" v-model="userName">
+      </label>
       <button v-on:click="participateInPoll">
         {{ this.uiLabels.participateInPoll }}
       </button>
@@ -10,7 +13,7 @@
     <div v-if="joined">
       <p>Waiting for host to start poll</p>
       {{ participants }}
-  </div>
+    </div>
   </div>
 </template>
 
@@ -31,17 +34,71 @@ export default {
   },
   created: function () {
     this.pollId = this.$route.params.id;
-    socket.on( "uiLabels", labels => this.uiLabels = labels );
-    socket.on( "participantsUpdate", p => this.participants = p );
-    socket.on( "startPoll", () => this.$router.push("/poll/" + this.pollId) );
-    socket.emit( "joinPoll", this.pollId );
-    socket.emit( "getUILabels", this.lang );
+    socket.on("uiLabels", labels => this.uiLabels = labels);
+    socket.on("participantsUpdate", p => this.participants = p);
+    socket.on("startPoll", () => this.$router.push("/poll/" + this.pollId));
+    socket.emit("joinPoll", this.pollId);
+    socket.emit("getUILabels", this.lang);
   },
   methods: {
     participateInPoll: function () {
-      socket.emit( "participateInPoll", {pollId: this.pollId, name: this.userName} )
+      socket.emit("participateInPoll", { pollId: this.pollId, name: this.userName })
       this.joined = true;
     }
   }
 }
 </script>
+
+<style scoped>
+h1 {
+  margin-bottom: 1.5rem;
+  font-size: 2.5rem;
+}
+
+input {
+  display: block;
+  margin-top: 0.5rem;
+}
+
+button {
+  width: 100%;
+}
+
+div {
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: 2rem;
+  font-size: 1.25rem;
+  line-height: 1.5;
+}
+
+div>div {
+  padding: 1rem 0;
+}
+
+input {
+  width: 100%;
+  margin-bottom: 1rem;
+  padding: 1rem;
+  border: 1px solid #d8d8d8;
+  border-radius: 0.5rem;
+  background-color: white;
+  color: var(--foreground-color);
+}
+
+button {
+  padding: 1rem 1.5rem;
+  border: none;
+  border-radius: 0.5rem;
+  background-color: var(--theme-bg-color);
+  color: var(--theme-fg-color);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+p {
+  margin-bottom: 1rem;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 2rem;
+}
+</style>

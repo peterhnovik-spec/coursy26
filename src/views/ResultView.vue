@@ -1,11 +1,14 @@
 <template>
-  <div>
-    lang: {{ lang }}
-    {{ question.q }}
-  </div>
-  <BarsComponent v-bind:labels="question.a" v-bind:data="submittedAnswers"/>
+  <div class="result-page">
+    <h1>Resultat</h1>
 
-  <span>{{ submittedAnswers }}</span>
+    <p>{{ question.q }}</p>
+
+    <BarsComponent
+      v-bind:labels="question.a"
+      v-bind:data="submittedAnswers"
+    />
+  </div>
 </template>
 
 <script>
@@ -45,3 +48,23 @@ export default {
   }
 }
 </script>
+
+
+<style scoped>
+.result-page {
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+h1 {
+  margin-bottom: 1rem;
+  font-size: 2.5rem;
+}
+
+p {
+  margin-bottom: 2rem;
+  font-size: 1.25rem;
+  line-height: 1.5;
+}
+</style>
