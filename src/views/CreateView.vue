@@ -1,43 +1,81 @@
 <template>
-  <div>
-    Poll link: 
-    <input type="text" v-model="pollId">
-    <button v-on:click="createPoll">
-      Create poll
-    </button>
-    <div>
-      {{ uiLabels.question }}:
-      <input type="text" v-model="question">
-      <div>
-        Answers:
-        <input v-for="(_, i) in answers" 
-               v-model="answers[i]" 
-               v-bind:key="'answer' + i">
-        <button v-on:click="addAnswer">
-          Add answer alternative
+  <div class="create-layout">
+    <aside>
+      <p class="brand-name">UPPSALA UNIVERSITET</p>
+      <p>INGENJÖRSVETENSKAP</p>
+
+      <router-link to="/">← Till startsidan</router-link>
+    </aside>
+
+    <main>
+      <h1>Skapa omröstning</h1>
+
+      <section>
+        <h2>1. Skapa omröstningen</h2>
+
+        <label>
+          Omröstningens ID
+          <input type="text" v-model="pollId">
+        </label>
+
+        <button class="button" @click="createPoll">
+          Skapa omröstning
         </button>
-      </div>
-    </div>
-    <button v-on:click="addQuestion">
-      Add question
-    </button>
-    <button v-on:click="getRandomCourseQuestion">
-      {{ uiLabels.randomCourseQuestion }}
-    </button>
-    <input type="number" v-model="questionNumber">
-    <button v-on:click="startPoll">
-      Start poll
-    </button>
-    <button v-on:click="runQuestion">
-      Run question
-    </button>
-    <router-link v-bind:to="'/result/' + pollId">Check result</router-link>
-    Data: {{ pollData }}
+      </section>
+
+      <section>
+        <h2>2. Lägg till frågor</h2>
+
+        <label>
+          Fråga
+          <input type="text" v-model="question">
+        </label>
+
+        <label v-for="(_, i) in answers" :key="i">
+          Svarsalternativ {{ i + 1 }}
+          <input type="text" v-model="answers[i]">
+        </label>
+
+        <button class="button secondary" @click="addAnswer">
+          Lägg till svarsalternativ
+        </button>
+
+        <button class="button" @click="addQuestion">
+          Lägg till frågan
+        </button>
+
+        <button class="button secondary" @click="getRandomCourseQuestion">
+          Lägg till slumpmässig kursfråga
+        </button>
+      </section>
+
+      <section>
+        <h2>3. Starta omröstningen</h2>
+
+        <button class="button" @click="startPoll">
+          Starta omröstningen
+        </button>
+
+        <label>
+          Frågans index (första frågan är 0)
+          <input type="number" v-model="questionNumber">
+        </label>
+
+        <button class="button secondary" @click="runQuestion">
+          Visa vald fråga
+        </button>
+
+        <router-link :to="'/result/' + pollId">
+          Visa resultat →
+        </router-link>
+      </section>
+    </main>
   </div>
 </template>
 
 <script>
-import socket from '@/socket';
+import io from 'socket.io-client';
+const socket = io("localhost:3000");
 
 export default {
   name: 'CreateView',
@@ -86,3 +124,92 @@ export default {
   }
 }
 </script>
+
+<style scoped>
+.create-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 100vh;
+}
+
+aside {
+  padding: 3rem;
+  background-color: var(--theme-bg-color);
+  color: var(--theme-fg-color);
+}
+
+.brand-name {
+  font-family: 'Source Serif 4', Georgia, serif;
+  font-size: 1.5rem;
+}
+
+aside a {
+  display: block;
+  margin-top: 2rem;
+  color: inherit;
+}
+
+main {
+  width: 100%;
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: 3rem;
+}
+
+h1 {
+  font-size: 3rem;
+}
+
+h2 {
+  margin: 0;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.5rem;
+}
+
+section {
+  display: grid;
+  gap: 1rem;
+  margin-top: 3rem;
+}
+
+input {
+  display: block;
+  width: 100%;
+  margin-top: 0.5rem;
+  padding: 1rem;
+  border: 1px solid #d8d8d8;
+  border-radius: 0.5rem;
+  background-color: white;
+  color: var(--foreground-color);
+}
+
+button {
+  border: 1px solid var(--theme-bg-color);
+  cursor: pointer;
+}
+
+.secondary {
+  border-color: #d8d8d8;
+  background-color: white;
+  color: var(--foreground-color);
+}
+
+main a {
+  color: var(--theme-bg-color);
+}
+
+@media (max-width: 50rem) {
+  .create-layout {
+    grid-template-columns: 1fr;
+  }
+
+  aside,
+  main {
+    padding: 1.5rem;
+  }
+
+  h1 {
+    font-size: 2.5rem;
+  }
+}
+</style>
