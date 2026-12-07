@@ -1,0 +1,257 @@
+[
+  {
+    "id": "Q1",
+    "q": "Vill du arbeta med miljö, klimat och hållbarhet?",
+    "a": ["Ja", "Nej", "Vet inte"],
+    "weights": {
+      "EL": -1,
+      "ES": -1,
+      "INDEK": -1,
+      "IT": -1,
+      "KEM": -1,
+      "MVT": 9,
+      "MB": -1,
+      "STS": -1,
+      "TF": -1,
+      "TFM": -1
+    }
+  },
+  {
+    "id": "Q2",
+    "q": "Vill du fördjupa dig i fysik och förstå krafter, vågor och energi?",
+    "a": ["Ja", "Nej", "Vet inte"],
+    "weights": {
+      "EL": -1,
+      "ES": 2,
+      "INDEK": -4,
+      "IT": -5,
+      "KEM": -4,
+      "MVT": 4,
+      "MB": -3,
+      "STS": -4,
+      "TF": 10,
+      "TFM": 5
+    }
+  },
+  {
+    "id": "Q3",
+    "q": "Vill du läsa mycket matematik och bygga matematiska modeller?",
+    "a": ["Ja", "Nej", "Vet inte"],
+    "weights": {
+      "EL": 0,
+      "ES": -5,
+      "INDEK": 0,
+      "IT": -5,
+      "KEM": -5,
+      "MVT": -5,
+      "MB": 5,
+      "STS": 5,
+      "TF": 10,
+      "TFM": 0
+    }
+  },
+  {
+    "id": "Q4",
+    "q": "Vill du programmera och bygga mjukvara?",
+    "a": ["Ja", "Nej", "Vet inte"],
+    "weights": {
+      "EL": -1,
+      "ES": -2,
+      "INDEK": 2,
+      "IT": 10,
+      "KEM": -2,
+      "MVT": -2,
+      "MB": 0,
+      "STS": -1,
+      "TF": -2,
+      "TFM": -2
+    }
+  },
+  {
+    "id": "Q5",
+    "q": "Vill du använda statistik, AI eller optimering för att hitta mönster?",
+    "a": ["Ja", "Nej", "Vet inte"],
+    "weights": {
+      "EL": -6,
+      "ES": -6,
+      "INDEK": 10,
+      "IT": 0,
+      "KEM": -6,
+      "MVT": -6,
+      "MB": 10,
+      "STS": 5,
+      "TF": 5,
+      "TFM": -6
+    }
+  },
+  {
+    "id": "Q6",
+    "q": "Vill du förstå kemiska reaktioner och hur de kan användas?",
+    "a": ["Ja", "Nej", "Vet inte"],
+    "weights": {
+      "EL": -3,
+      "ES": -3,
+      "INDEK": -3,
+      "IT": -3,
+      "KEM": 9,
+      "MVT": 1,
+      "MB": 2,
+      "STS": -3,
+      "TF": -3,
+      "TFM": 6
+    }
+  },
+  {
+    "id": "Q7",
+    "q": "Vill du förstå DNA, celler och hur biologi kan användas i teknik och medicin?",
+    "a": ["Ja", "Nej", "Vet inte"],
+    "weights": {
+      "EL": -1,
+      "ES": -1,
+      "INDEK": -1,
+      "IT": -1,
+      "KEM": -1,
+      "MVT": -1,
+      "MB": 9,
+      "STS": -1,
+      "TF": -1,
+      "TFM": -1
+    }
+  },
+  {
+    "id": "Q8",
+    "q": "Vill du undersöka vatten, föroreningar eller översvämningar?",
+    "a": ["Ja", "Nej", "Vet inte"],
+    "weights": {
+      "EL": -1,
+      "ES": -1,
+      "INDEK": -1,
+      "IT": -1,
+      "KEM": -1,
+      "MVT": 9,
+      "MB": -1,
+      "STS": -1,
+      "TF": -1,
+      "TFM": -1
+    }
+  },
+  {
+    "id": "Q9",
+    "q": "Vill du arbeta med hur samhället producerar och använder energi?",
+    "a": ["Ja", "Nej", "Vet inte"],
+    "weights": {
+      "EL": 6,
+      "ES": 10,
+      "INDEK": -2,
+      "IT": -2,
+      "KEM": -2,
+      "MVT": -2,
+      "MB": -2,
+      "STS": -2,
+      "TF": -2,
+      "TFM": -2
+    }
+  },
+  {
+    "id": "Q10",
+    "q": "Vill du bygga elektronik, sensorer eller styrsystem?",
+    "a": ["Ja", "Nej", "Vet inte"],
+    "weights": {
+      "EL": 10,
+      "ES": -1,
+      "INDEK": 1,
+      "IT": -1,
+      "KEM": -2,
+      "MVT": -1,
+      "MB": -2,
+      "STS": -1,
+      "TF": -1,
+      "TFM": -2
+    }
+  },
+  {
+    "id": "Q11",
+    "q": "Vill du utveckla material till exempelvis batterier eller solceller?",
+    "a": ["Ja", "Nej", "Vet inte"],
+    "weights": {
+      "EL": -1,
+      "ES": -1,
+      "INDEK": -1,
+      "IT": -1,
+      "KEM": -1,
+      "MVT": -1,
+      "MB": -1,
+      "STS": -1,
+      "TF": -1,
+      "TFM": 9
+    }
+  },
+  {
+    "id": "Q12",
+    "q": "Gillar du att förstå hur ekonomi, företag och samhälle påverkar tekniska beslut?",
+    "a": ["Ja", "Nej", "Vet inte"],
+    "weights": {
+      "EL": -2,
+      "ES": -2,
+      "INDEK": 10,
+      "IT": -2,
+      "KEM": -2,
+      "MVT": -2,
+      "MB": -2,
+      "STS": 6,
+      "TF": -2,
+      "TFM": -2
+    }
+  },
+  {
+    "id": "Q13",
+    "q": "Vill du undersöka hur teknik påverkar människor och samhälle?",
+    "a": ["Ja", "Nej", "Vet inte"],
+    "weights": {
+      "EL": -1,
+      "ES": -1,
+      "INDEK": -1,
+      "IT": -1,
+      "KEM": -1,
+      "MVT": -1,
+      "MB": -1,
+      "STS": 9,
+      "TF": -1,
+      "TFM": -1
+    }
+  },
+  {
+    "id": "Q14",
+    "q": "Vill du leda teknikprojekt eller förbättra produktion och leveranser?",
+    "a": ["Ja", "Nej", "Vet inte"],
+    "weights": {
+      "EL": 0,
+      "ES": 0,
+      "INDEK": 10,
+      "IT": 0,
+      "KEM": -2,
+      "MVT": -2,
+      "MB": 0,
+      "STS": -2,
+      "TF": -2,
+      "TFM": -2
+    }
+  },
+  {
+    "id": "Q15",
+    "q": "Vill du använda mätmetoder och experiment för att undersöka hur något fungerar?",
+    "a": ["Ja", "Nej", "Vet inte"],
+    "weights": {
+      "EL": 5,
+      "ES": -4,
+      "INDEK": -4,
+      "IT": -4,
+      "KEM": 5,
+      "MVT": 10,
+      "MB": -4,
+      "STS": -4,
+      "TF": 0,
+      "TFM": 0
+    }
+  }
+]
