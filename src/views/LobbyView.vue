@@ -31,6 +31,14 @@ export default {
   },
   created: function () {
     this.pollId = this.$route.params.id;
+
+    let participantId = sessionStorage.getItem('participantId');
+
+    if (participantId === null) {
+      participantId = crypto.randomUUID();
+      sessionStorage.setItem('participantId', participantId);
+    }
+
     socket.on( "uiLabels", labels => this.uiLabels = labels );
     socket.on( "participantsUpdate", p => this.participants = p );
     socket.on( "startPoll", () => this.$router.push("/poll/" + this.pollId) );
@@ -39,7 +47,12 @@ export default {
   },
   methods: {
     participateInPoll: function () {
-      socket.emit( "participateInPoll", {pollId: this.pollId, name: this.userName} )
+      socket.emit( "participateInPoll", 
+      {pollId: this.pollId,
+      name: this.userName,
+      participantId: sessionStorage.getItem('participantId')
+      
+      });
       this.joined = true;
     }
   }
