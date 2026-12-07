@@ -1,5 +1,12 @@
 'use strict';
 
+import { readFileSync } from 'node:fs';
+
+const questions = JSON.parse(
+  readFileSync(new URL('./question_bank.json', import.meta.url), 'utf8')
+);
+console.log('Antal inlästa frågor:', questions.length);
+
 // Store data in an object to keep the global namespace clean. In an actual implementation this would be interfacing a database...
 function Data() {
   this.polls = {};
@@ -32,8 +39,8 @@ Data.prototype.pollExists = function (pollId) {
 Data.prototype.createPoll = function(pollId, lang="en") {
   if (!this.pollExists(pollId)) {
     let poll = {};
-    poll.lang = lang;  
-    poll.questions = [];
+    poll.lang = lang; 
+    poll.questions = questions;
     poll.answers = [];
     poll.participants = [];
     poll.currentQuestion = 0;              
