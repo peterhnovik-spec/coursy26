@@ -11,8 +11,7 @@
 <script>
 // @ is an alias to /src
 import BarsComponent from '@/components/BarsComponent.vue';
-import io from 'socket.io-client';
-const socket = io("localhost:3000");
+import socket from '@/socket';
 
 export default {
   name: 'ResultView',
@@ -21,19 +20,28 @@ export default {
   },
   data: function () {
     return {
-      lang: localStorage.getItem("lang") || "en",
+      lang: localStorage.getItem("lang") || "sv",
+      uiLabels: {},
       pollId: "",
-      question: "",
+      question: { q: "", a: [] },
       submittedAnswers: {}
     }
   },
   created: function () {
     this.pollId = this.$route.params.id
-    socket.on( "uiLabels", labels => this.uiLabels = labels );
-    socket.on("submittedAnswersUpdate", update => this.submittedAnswers = update);
-    socket.on("questionUpdate", update => this.question = update );
+    this._onUiLabels = labels => { this.uiLabels = labels; };
+    this._onSubmittedAnswers = update => { this.submittedAnswers = update || {}; };
+    this._onQuestionUpdate = update => { this.question = update || {q: "", a: []}; };
+    socket.on( "uiLabels", this._onUiLabels );
+    socket.on("submittedAnswersUpdate", this._onSubmittedAnswers);
+    socket.on("questionUpdate", this._onQuestionUpdate);
     socket.emit( "getUILabels", this.lang );
     socket.emit( "joinPoll", this.pollId );
+  },
+  beforeUnmount: function () {
+    socket.off( "uiLabels", this._onUiLabels );
+    socket.off("submittedAnswersUpdate", this._onSubmittedAnswers);
+    socket.off("questionUpdate", this._onQuestionUpdate);
   }
 }
 </script>

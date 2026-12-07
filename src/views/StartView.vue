@@ -70,8 +70,7 @@
 
 <script>
 import ResponsiveNav from '@/components/ResponsiveNav.vue';
-import io from 'socket.io-client';
-const socket = io("localhost:3000");
+import socket from '@/socket';
 
 export default {
   name: 'StartView',
@@ -87,9 +86,14 @@ export default {
     }
   },
   created: function () {
-    socket.on( "uiLabels", labels => this.uiLabels = labels );
-    socket.emit( "getUILabels", this.lang );
+    this._onUiLabels = labels => { this.uiLabels = labels; };
+    socket.on( "uiLabels", this._onUiLabels);
+    socket.emit("getUILabels", this.lang);
   },
+  beforeUnmount: function () {
+    socket.off( "uiLabels", this._onUiLabels );
+  },
+
   methods: {
     switchLanguage: function() {
       if (this.lang === "en") {
