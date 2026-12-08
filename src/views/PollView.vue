@@ -70,7 +70,7 @@ export default {
         pollId: this.pollId, 
         answer: answer,
         participantId: sessionStorage.getItem('participantId'),
-      questionID: this.question.id,
+      questionId: this.question.id,
   });
     }
   }

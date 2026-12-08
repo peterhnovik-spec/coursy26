@@ -139,9 +139,9 @@ Data.prototype.recordParticipantAnswer = function(pollId, participantId, questio
   if (!this.pollExists(pollId) || !participantId || !questionId) return;
 
   const poll = this.polls[pollId];
-  const participant = poll.participants.find(p => p.id === participantId);
+  let participant = poll.participants.find(p => p.id === participantId);
   
-  if (participant) {
+  if (!participant) {
     participant = { id: participantId, name: 'Deltagare', answers: {} };
     poll.participants.push(participant);
   }
