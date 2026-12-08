@@ -1,18 +1,21 @@
 <template>
   <div>
-    <h1>Delta i omröstningen</h1>
+    <h1>{{ uiLabels.lobbyTitle }}</h1>
+
     <div v-if="!joined">
       <label>
-        Ditt namn
+        {{ uiLabels.yourName }}
         <input type="text" v-model="userName">
       </label>
+
       <button v-on:click="participateInPoll">
-        {{ this.uiLabels.participateInPoll }}
+        {{ uiLabels.participateInPoll }}
       </button>
     </div>
+
     <div v-if="joined" class="waiting">
-      <h2>Väntar på värden</h2>
-      <p>Omröstningen startar snart. Du kommer vidare automatiskt när värden startar.</p>
+      <h2>{{ uiLabels.waitingTitle }}</h2>
+      <p>{{ uiLabels.waitingMessage }}</p>
     </div>
   </div>
 </template>

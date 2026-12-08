@@ -1,6 +1,6 @@
 <template>
   <div class="result-page">
-    <h1>Resultat</h1>
+    <h1>{{ uiLabels.resultsTitle }}</h1>    <!-- Resultat -->
 
     <p>{{ question.q }}</p>
 
@@ -23,7 +23,7 @@ export default {
   },
   data: function () {
     return {
-      lang: localStorage.getItem("lang") || "sv",
+      lang: localStorage.getItem("lang") || "en",
       uiLabels: {},
       pollId: "",
       question: { q: "", a: [] },

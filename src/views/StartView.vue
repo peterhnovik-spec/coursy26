@@ -6,15 +6,15 @@
           class="menu-toggle"
           type="button"
           :aria-expanded="!hideNav"
-          aria-label="Meny"
+          aria-label="uiLabels.menu"
           @click="toggleNav"
         >
           {{ hideNav ? '☰' : '✕' }}
         </button>
 
         <div>
-          <p class="brand-name">UPPSALA UNIVERSITET</p>
-          <p class="brand-subtitle">INGENJÖRSVETENSKAP</p>
+          <p class="brand-name">{{ uiLabels.brandName }}</p>
+          <p class="brand-subtitle">{{ uiLabels.brandSubject }}</p>
         </div>
       </header>
 
@@ -32,13 +32,13 @@
       </ResponsiveNav>
 
       <p class="brand-message">
-        Hitta riktningen som passar just dig.
+        {{ uiLabels.brandMessage }}
       </p>
     </aside>
 
     <main class="content-panel">
       <div class="intro">
-        <p class="eyebrow">UTBILDNINGSGUIDEN</p>
+        <p class="eyebrow">{{ uiLabels.guideTitle }}</p>
 
         <h1>{{ uiLabels['sales-pitch'] }}</h1>
 
@@ -47,7 +47,7 @@
         </p>
 
         <div class="join-poll">
-          <label for="poll-id">Write poll id:</label>
+          <label for="poll-id">{{ uiLabels.pollIdLabel }}</label>
 
           <input
             id="poll-id"
