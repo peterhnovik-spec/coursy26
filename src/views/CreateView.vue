@@ -24,45 +24,10 @@
       </section>
 
       <section>
-        <h2>{{ uiLabels.questionsStep }}</h2>    <!-- 2. Lägg till frågor -->
-
-        <label>
-          {{ uiLabels.question }}                 <!-- Fråga -->
-          <input type="text" v-model="question">
-        </label>
-
-        <label v-for="(_, i) in answers" :key="i">
-          {{ uiLabels.answerOption }} {{ i + 1 }}       <!-- Svarsalternativ -->
-          <input type="text" v-model="answers[i]">
-        </label>
-
-        <button class="button secondary" @click="addAnswer">
-          	{{ uiLabels.addAnswer }}               <!-- Lägg till svarsalternativ -->
-        </button>
-
-        <button class="button" @click="addQuestion">
-          {{ uiLabels.addQuestion }}      <!-- Lägg till frågan -->
-        </button>
-
-        <button class="button secondary" @click="getRandomCourseQuestion">
-          	{{ uiLabels.randomCourseQuestion }}    <!-- Hämta slumpmässig kursfråga -->
-        </button>
-      </section>
-
-      <section>
-        <h2>{{ uiLabels.startStep }}</h2>     <!-- 3. Starta omröstningen -->
+        <h2>2. Starta omröstningen</h2>
 
         <button class="button" @click="startPoll">
           {{ uiLabels.startPoll }}            <!-- Starta omröstningen -->
-        </button>
-
-        <label>
-          {{ uiLabels.questionNumber }}        <!-- Frågans index (första frågan är 0) -->
-          <input type="number" v-model="questionNumber">
-        </label>
-
-        <button class="button secondary" @click="runQuestion">
-          {{ uiLabels.runQuestion }}            <!-- Visa vald fråga -->
         </button>
 
         <router-link :to="'/result/' + pollId">
@@ -83,9 +48,6 @@ export default {
     return {
       lang: localStorage.getItem("lang") || "en",
       pollId: "",
-      question: "",
-      answers: ["", ""],
-      questionNumber: 0,
       pollData: {},
       uiLabels: {},
     }
@@ -94,32 +56,15 @@ export default {
     socket.on( "uiLabels", labels => this.uiLabels = labels );
     socket.on( "pollData", data => this.pollData = data );
     socket.on( "participantsUpdate", p => this.pollData.participants = p );
-    socket.on( "randomCourseQuestion", question => {
-      this.question = question.q;
-      this.answers = question.a;
-      this.addQuestion();
-    });
     socket.emit( "getUILabels", this.lang );
   },
   methods: {
     createPoll: function () {
-      socket.emit("createPoll", {pollId: this.pollId, lang: this.lang })
+      socket.emit("createPoll", { pollId: this.pollId, lang: this.lang });
       socket.emit("joinPoll", this.pollId);
     },
     startPoll: function () {
-      socket.emit("startPoll", this.pollId)
-    },
-    addQuestion: function () {
-      socket.emit("addQuestion", {pollId: this.pollId, q: this.question, a: this.answers } )
-    },
-    getRandomCourseQuestion: function () {
-      socket.emit("getRandomCourseQuestion", this.lang);
-    },
-    addAnswer: function () {
-      this.answers.push("");
-    },
-    runQuestion: function () {
-      socket.emit("runQuestion", {pollId: this.pollId, questionNumber: this.questionNumber})
+      socket.emit("startPoll", this.pollId);
     }
   }
 }
@@ -186,12 +131,6 @@ input {
 button {
   border: 1px solid var(--theme-bg-color);
   cursor: pointer;
-}
-
-.secondary {
-  border-color: #d8d8d8;
-  background-color: white;
-  color: var(--foreground-color);
 }
 
 main a {
