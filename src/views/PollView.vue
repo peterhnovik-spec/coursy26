@@ -67,11 +67,11 @@ export default {
     },
     submitAnswer: function (answer) {
       socket.emit("submitAnswer", {
-        pollId: this.pollId,
-        questionId: this.question.id,
-        answer: answer
-      });
-      this.currentIndex++;
+        pollId: this.pollId, 
+        answer: answer,
+        participantId: sessionStorage.getItem('participantId'),
+      questionID: this.question.id,
+  });
     }
   }
 }
