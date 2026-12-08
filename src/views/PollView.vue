@@ -35,7 +35,7 @@ export default {
   },
   data: function () {
     return {
-      lang: localStorage.getItem("lang") || "sv",
+      lang: localStorage.getItem("lang") || "en",
       uiLabels: {},
       questions: questions,
       currentIndex: 0,

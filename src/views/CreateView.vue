@@ -1,72 +1,37 @@
 <template>
   <div class="create-layout">
     <aside>
-      <p class="brand-name">UPPSALA UNIVERSITET</p>
-      <p>INGENJÖRSVETENSKAP</p>
+      <p class="brand-name">	{{ uiLabels.brandName }}</p>       <!-- UPPSALA UNIVERSITET -->
+      <p>	{{ uiLabels.brandSubject }}</p>                        <!-- INGENJÖRSVETENSKAP -->
 
-      <router-link to="/">← Till startsidan</router-link>
+      <router-link to="/">← {{ uiLabels.backHome }}</router-link>   <!-- ← Till startsidan -->
     </aside>
 
     <main>
-      <h1>Skapa omröstning</h1>
+      <h1>{{ uiLabels.createTitle }}</h1>       <!-- Skapa omröstning -->
 
       <section>
-        <h2>1. Skapa omröstningen</h2>
+        <h2>	{{ uiLabels.createStep }}</h2>    <!-- 1. Skapa omröstningen -->
 
         <label>
-          Omröstningens ID
+          	{{ uiLabels.pollIdLabel }}          <!-- Omröstningens ID -->
           <input type="text" v-model="pollId">
         </label>
 
         <button class="button" @click="createPoll">
-          Skapa omröstning
+          {{ uiLabels.createTitle }}            <!-- Skapa omröstning -->
         </button>
       </section>
 
       <section>
-        <h2>2. Lägg till frågor</h2>
-
-        <label>
-          Fråga
-          <input type="text" v-model="question">
-        </label>
-
-        <label v-for="(_, i) in answers" :key="i">
-          Svarsalternativ {{ i + 1 }}
-          <input type="text" v-model="answers[i]">
-        </label>
-
-        <button class="button secondary" @click="addAnswer">
-          Lägg till svarsalternativ
-        </button>
-
-        <button class="button" @click="addQuestion">
-          Lägg till frågan
-        </button>
-
-        <button class="button secondary" @click="getRandomCourseQuestion">
-          Lägg till slumpmässig kursfråga
-        </button>
-      </section>
-
-      <section>
-        <h2>3. Starta omröstningen</h2>
+        <h2>2. Starta omröstningen</h2>
 
         <button class="button" @click="startPoll">
-          Starta omröstningen
-        </button>
-
-        <label>
-          Frågans index (första frågan är 0)
-          <input type="number" v-model="questionNumber">
-        </label>
-
-        <button class="button secondary" @click="runQuestion">
-          Visa vald fråga
+          {{ uiLabels.startPoll }}            <!-- Starta omröstningen -->
         </button>
 
         <router-link :to="'/result/' + pollId">
-          Visa resultat →
+        	{{ uiLabels.viewResults }} →        <!--Visa resultat → -->
         </router-link>
       </section>
     </main>
@@ -83,9 +48,6 @@ export default {
     return {
       lang: localStorage.getItem("lang") || "en",
       pollId: "",
-      question: "",
-      answers: ["", ""],
-      questionNumber: 0,
       pollData: {},
       uiLabels: {},
     }
@@ -94,32 +56,15 @@ export default {
     socket.on( "uiLabels", labels => this.uiLabels = labels );
     socket.on( "pollData", data => this.pollData = data );
     socket.on( "participantsUpdate", p => this.pollData.participants = p );
-    socket.on( "randomCourseQuestion", question => {
-      this.question = question.q;
-      this.answers = question.a;
-      this.addQuestion();
-    });
     socket.emit( "getUILabels", this.lang );
   },
   methods: {
     createPoll: function () {
-      socket.emit("createPoll", {pollId: this.pollId, lang: this.lang })
+      socket.emit("createPoll", { pollId: this.pollId, lang: this.lang });
       socket.emit("joinPoll", this.pollId);
     },
     startPoll: function () {
-      socket.emit("startPoll", this.pollId)
-    },
-    addQuestion: function () {
-      socket.emit("addQuestion", {pollId: this.pollId, q: this.question, a: this.answers } )
-    },
-    getRandomCourseQuestion: function () {
-      socket.emit("getRandomCourseQuestion", this.lang);
-    },
-    addAnswer: function () {
-      this.answers.push("");
-    },
-    runQuestion: function () {
-      socket.emit("runQuestion", {pollId: this.pollId, questionNumber: this.questionNumber})
+      socket.emit("startPoll", this.pollId);
     }
   }
 }
@@ -186,12 +131,6 @@ input {
 button {
   border: 1px solid var(--theme-bg-color);
   cursor: pointer;
-}
-
-.secondary {
-  border-color: #d8d8d8;
-  background-color: white;
-  color: var(--foreground-color);
 }
 
 main a {
