@@ -2,6 +2,7 @@
 
 import { readFileSync } from 'node:fs';
 import { calculateRoomDistribution } from './liveLeaderboard.js';
+import { calculateScores } from './Matching.js';
 
 const questions = JSON.parse(
   readFileSync(new URL('./question_bank.json', import.meta.url), 'utf8')
@@ -158,26 +159,10 @@ Data.prototype.getLiveLeaderboard = function(pollId) {
   let totalSwipes = 0;
 
   const scoresList = poll.participants.map(participant => {
-    const answersEntries = Object.entries(participant.answers || {});
-    totalSwipes += answersEntries.length;
-
-    if (participant.scores && typeof participant.scores === 'object') {
-      return participant.scores;
-    }
-
-    const scores = {};
-    for (const [qId, choice] of answersEntries) {
-      if (choice !== 'Ja' && choice !== 'Nej') continue;
-      const q = poll.questions.find(item => item.id === qId);
-      if (!q || !q.weights) continue;
-
-      const mult = choice === 'Ja' ? 1 : -1;
-      for (const [code, weight] of Object.entries(q.weights)) {
-        scores[code] = (scores[code] || 0) + weight * mult;
-      }
-    }
-    return scores;
-  });
+    const answers = participant.answers || {};
+    totalSwipes += Object.keys(answers).length;
+    return calculateScores(answers, poll.questions);
+  }); 
 
   return calculateRoomDistribution(scoresList, totalSwipes);
 }
