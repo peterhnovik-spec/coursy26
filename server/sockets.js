@@ -20,8 +20,9 @@ function sockets(io, socket, data, staticData) {
 
   socket.on('joinPoll', function(pollId) {
     socket.join(pollId);
-    socket.emit('questionUpdate', data.activateQuestion(pollId))
+    socket.emit('questionUpdate', data.activateQuestion(pollId));
     socket.emit('submittedAnswersUpdate', data.getSubmittedAnswers(pollId));
+    socket.emit('liveStandingsUpdate', data.getLiveLeaderboard(pollId));
   });
 
   socket.on('participateInPoll', function(d) {
@@ -39,7 +40,15 @@ function sockets(io, socket, data, staticData) {
 
   socket.on('submitAnswer', function(d) {
     data.submitAnswer(d.pollId, d.answer);
+    if (d.participantId) {
+      const activeQ = data.activateQuestion(d.pollId);
+      const qId = d.questionId || activeQ.id;
+      if (qId) {
+        data.recordParticipantAnswer(d.pollId, d.participantId, qId, d.answer);
+      }
+    }
     io.to(d.pollId).emit('submittedAnswersUpdate', data.getSubmittedAnswers(d.pollId));
+    io.to(d.pollId).emit('liveStandingsUpdate', data.getLiveLeaderboard(d.pollId));
   }); 
 }
 
