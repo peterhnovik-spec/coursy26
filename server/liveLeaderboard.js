@@ -10,7 +10,6 @@ const PROGRAM_NAMES = {
     MB: 'Molekylär bioteknik',
     STS: 'System i teknik och samhälle',
     TF: 'Teknisk fysik',
-    TM: 'Teknisk matematik',
     TFM: 'Teknisk fysik med materialvetenskap'
 };
 

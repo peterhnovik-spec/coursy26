@@ -1,6 +1,7 @@
 'use strict';
 
 import { readFileSync } from 'node:fs';
+import { calculateRoomDistribution } from './liveLeaderboard.js';
 
 const questions = JSON.parse(
   readFileSync(new URL('./question_bank.json', import.meta.url), 'utf8')
@@ -132,6 +133,54 @@ Data.prototype.submitAnswer = function(pollId, answer) {
     console.log("answers looks like ", answers, typeof answers);
   }
 }
+
+Data.prototype.recordParticipantAnswer = function(pollId, participantId, questionId, answer) {
+  if (!this.pollExists(pollId) || !participantId || !questionId) return;
+
+  const poll = this.polls[pollId];
+  const participant = poll.participants.find(p => p.id === participantId);
+  
+  if (participant) {
+    participant = { id: participantId, name: 'Deltagare', answers: {} };
+    poll.participants.push(participant);
+  }
+
+  participant.answers[questionId] = answer;
+};
+
+Data.prototype.getLiveLeaderboard = function(pollId) {
+  if (!this.pollExists(pollId)) {
+    return calculateRoomDistribution([], 0);
+  }
+
+  const poll = this.polls[pollId];
+  let totalSwipes = 0;
+
+  const scoresList = poll.participants.map(participant => {
+    const answersEntries = Object.entries(participant.answers || {});
+    totalSwipes += answersEntries.length;
+
+    if (participant.scores && typeof participant.scores === 'object') {
+      return participant.scores;
+    }
+
+    const scores = {};
+    for (const [qId, choice] of answersEntries) {
+      if (choice !== 'Ja' && choice !== 'Nej') continue;
+      const q = poll.questions.find(item => item.id === qId);
+      if (!q || !q.weights) continue;
+
+      const mult = choice === 'Ja' ? 1 : -1;
+      for (const [code, weight] of Object.entries(q.weights)) {
+        scores[code] = (scores[code] || 0) + weight * mult;
+      }
+    }
+    return scores;
+  });
+
+  return calculateRoomDistribution(scoresList, totalSwipes);
+}
+
 
 export { Data };
 
