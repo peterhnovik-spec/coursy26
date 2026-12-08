@@ -38,7 +38,7 @@ function sockets(io, socket, data, staticData) {
   });
 
   socket.on('submitAnswer', function(d) {
-    data.submitAnswer(d.pollId, d.answer);
+    data.submitAnswer(d.pollId, d.answer, d.participantId, d.questionID);
     io.to(d.pollId).emit('submittedAnswersUpdate', data.getSubmittedAnswers(d.pollId));
   }); 
 }

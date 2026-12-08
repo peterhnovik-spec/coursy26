@@ -47,7 +47,12 @@ beforeUnmount: function () {
 },
   methods: {
     submitAnswer: function (answer) {
-      socket.emit("submitAnswer", {pollId: this.pollId, answer: answer})
+      socket.emit("submitAnswer", {
+        pollId: this.pollId, 
+        answer: answer,
+        participantId: sessionStorage.getItem('participantId'),
+      questionID: this.question.id,
+  });
     }
   }
 }
