@@ -37,6 +37,16 @@ export default {
         }
     },
 
+    mounted() {
+        window.addEventListener("keydown", this.onKeydown)
+    },
+
+    beforeUnmount() {
+        window.removeEventListener("keydown", this.onKeydown);
+    },
+
+
+
     methods: {
         start(e) {
             // NYTT: hindrar ny dragning om kortet redan har registrerat ett svep
@@ -79,46 +89,35 @@ export default {
             // NYTT: markerar att svepet är klart och skickar riktningen utan förflyttning
             this.flying = true;
             this.$emit("swiped", dir);
+        },
+
+
+        onKeydown(e) {
+            // Ignorera nedhållen tangent, pågående dragning och redan besvarat kort
+            if (e.repeat || this.dragging || this.flying) return;
+            // Stör inte textfält eller kortkommandon som Alt+vänsterpil
+            if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+            if (e.target.closest?.("input, textarea, select")) return;
+
+            const keys = {
+                ArrowRight: "ja",
+                ArrowLeft: "nej",
+                ArrowDown: "vet_ej"
+            };
+
+            const dir = keys[e.key];
+            if (!dir) return;
+            e.preventDefault();
+            this.fly(dir);
         }
     }
 };
 </script>
 
 <style scoped>
-/* NYTT: Matchar layout, färgvariabler och rundning från QuestionComponent */
 .card {
-    display: block;
-    width: 100%;
-    padding: 1.5rem;
-    border: none;
-    border-radius: 0.5rem;
-    background-color: var(--theme-bg-color);
-    color: var(--theme-fg-color);
-    font-family: 'Playfair Display', Georgia, serif;
-    cursor: grab;
     touch-action: none;
     user-select: none;
-}
-
-.card:active {
-    cursor: grabbing;
-}
-
-/* NYTT: Stilar knappar inuti <slot /> på samma sätt som i QuestionComponent */
-.card :deep(button) {
-    display: block;
-    width: 100%;
-    margin: 0 0 1rem;
-    padding: 1rem 1.5rem;
-    border: none;
-    border-radius: 0.5rem;
-    background-color: var(--theme-fg-color);
-    color: var(--theme-bg-color);
-    cursor: pointer;
-}
-
-.card :deep(button:last-child) {
-    margin-bottom: 0;
 }
 
 </style>
