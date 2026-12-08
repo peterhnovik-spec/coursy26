@@ -66,12 +66,17 @@ export default {
       this.submitAnswer(SWIPE_ANSWERS[direction]);
     },
     submitAnswer: function (answer) {
+      if (!this.question) {
+        return;
+      }
+    
       socket.emit("submitAnswer", {
         pollId: this.pollId, 
         answer: answer,
         participantId: sessionStorage.getItem('participantId'),
       questionId: this.question.id,
   });
+  this.currentIndex= this.currentIndex + 1;
     }
   }
 }
