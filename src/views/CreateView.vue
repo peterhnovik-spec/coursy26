@@ -26,14 +26,14 @@
       </section>
 
       <section>
-        <h2>2. Starta omröstningen</h2>
+        <h2>	{{ uiLabels.startStep }}</h2>     <!-- 2. Starta omröstningen -->
 
         <button class="button" @click="startPoll">
           {{ uiLabels.startPoll }}                <!-- Starta omröstningen -->
         </button>
 
         <router-link :to="'/result/' + pollId">
-          {{ uiLabels.viewResults }} →        <!-- Se resultat -->
+          {{ uiLabels.viewResults }} →          <!-- Se resultat -->
         </router-link>
       </section>
     </main>
