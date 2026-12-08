@@ -1,72 +1,72 @@
 <template>
   <div class="create-layout">
     <aside>
-      <p class="brand-name">UPPSALA UNIVERSITET</p>
-      <p>INGENJÖRSVETENSKAP</p>
+      <p class="brand-name">	{{ uiLabels.brandName }}</p>       <!-- UPPSALA UNIVERSITET -->
+      <p>	{{ uiLabels.brandSubject }}</p>                        <!-- INGENJÖRSVETENSKAP -->
 
-      <router-link to="/">← Till startsidan</router-link>
+      <router-link to="/">← {{ uiLabels.backHome }}</router-link>   <!-- ← Till startsidan -->
     </aside>
 
     <main>
-      <h1>Skapa omröstning</h1>
+      <h1>{{ uiLabels.createTitle }}</h1>       <!-- Skapa omröstning -->
 
       <section>
-        <h2>1. Skapa omröstningen</h2>
+        <h2>	{{ uiLabels.createStep }}</h2>    <!-- 1. Skapa omröstningen -->
 
         <label>
-          Omröstningens ID
+          	{{ uiLabels.pollIdLabel }}          <!-- Omröstningens ID -->
           <input type="text" v-model="pollId">
         </label>
 
         <button class="button" @click="createPoll">
-          Skapa omröstning
+          {{ uiLabels.createTitle }}            <!-- Skapa omröstning -->
         </button>
       </section>
 
       <section>
-        <h2>2. Lägg till frågor</h2>
+        <h2>{{ uiLabels.questionsStep }}</h2>    <!-- 2. Lägg till frågor -->
 
         <label>
-          Fråga
+          {{ uiLabels.question }}                 <!-- Fråga -->
           <input type="text" v-model="question">
         </label>
 
         <label v-for="(_, i) in answers" :key="i">
-          Svarsalternativ {{ i + 1 }}
+          {{ uiLabels.answerOption }} {{ i + 1 }}       <!-- Svarsalternativ -->
           <input type="text" v-model="answers[i]">
         </label>
 
         <button class="button secondary" @click="addAnswer">
-          Lägg till svarsalternativ
+          	{{ uiLabels.addAnswer }}               <!-- Lägg till svarsalternativ -->
         </button>
 
         <button class="button" @click="addQuestion">
-          Lägg till frågan
+          {{ uiLabels.addQuestion }}      <!-- Lägg till frågan -->
         </button>
 
         <button class="button secondary" @click="getRandomCourseQuestion">
-          Lägg till slumpmässig kursfråga
+          	{{ uiLabels.randomCourseQuestion }}    <!-- Hämta slumpmässig kursfråga -->
         </button>
       </section>
 
       <section>
-        <h2>3. Starta omröstningen</h2>
+        <h2>{{ uiLabels.startStep }}</h2>     <!-- 3. Starta omröstningen -->
 
         <button class="button" @click="startPoll">
-          Starta omröstningen
+          {{ uiLabels.startPoll }}            <!-- Starta omröstningen -->
         </button>
 
         <label>
-          Frågans index (första frågan är 0)
+          {{ uiLabels.questionNumber }}        <!-- Frågans index (första frågan är 0) -->
           <input type="number" v-model="questionNumber">
         </label>
 
         <button class="button secondary" @click="runQuestion">
-          Visa vald fråga
+          {{ uiLabels.runQuestion }}            <!-- Visa vald fråga -->
         </button>
 
         <router-link :to="'/result/' + pollId">
-          Visa resultat →
+        	{{ uiLabels.viewResults }} →        <!--Visa resultat → -->
         </router-link>
       </section>
     </main>
