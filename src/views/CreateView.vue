@@ -4,7 +4,9 @@
       <p class="brand-name">	{{ uiLabels.brandName }}</p>       <!-- UPPSALA UNIVERSITET -->
       <p>	{{ uiLabels.brandSubject }}</p>                        <!-- INGENJÖRSVETENSKAP -->
 
-      <router-link to="/">← {{ uiLabels.backHome }}</router-link>   <!-- ← Till startsidan -->
+       <router-link to="/">
+        ← {{ uiLabels.backHome }}               <!-- Till startsidan -->
+      </router-link>
     </aside>
 
     <main>
@@ -27,11 +29,11 @@
         <h2>2. Starta omröstningen</h2>
 
         <button class="button" @click="startPoll">
-          {{ uiLabels.startPoll }}            <!-- Starta omröstningen -->
+          {{ uiLabels.startPoll }}                <!-- Starta omröstningen -->
         </button>
 
         <router-link :to="'/result/' + pollId">
-        	{{ uiLabels.viewResults }} →        <!--Visa resultat → -->
+          {{ uiLabels.viewResults }} →        <!-- Se resultat -->
         </router-link>
       </section>
     </main>
