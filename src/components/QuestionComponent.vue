@@ -1,17 +1,28 @@
 <template>
-  <div class="question-card">
+  <section class="question-card">
     <p>{{ question.q }}</p>
-    <div class="options">
-      <button
-        v-for="a in question.a"
-        :key="a"
-        type="button"
-        @click="answer(a)"
-      >
-        {{ a }}
-      </button>
-    </div>
-  </div>
+  </section>
+
+  <section class="options">
+    <button type="button" @click="answer('Nej')">
+      <span class="symbol no">×</span>
+      Nej
+    </button>
+
+    <button type="button" @click="answer('Vet inte')">
+      <span class="symbol">
+        <span class="icon">→</span>
+      </span>
+      Osäker
+    </button>
+
+    <button type="button" @click="answer('Ja')">
+      <span class="symbol yes">
+        <span class="icon">♥</span>
+      </span>
+      Ja
+    </button>
+  </section>
 </template>
 
 <script>
@@ -34,7 +45,7 @@ export default {
 
 <style scoped>
 .question-card {
-  background-color: var(--theme-card-bg, #ffffff);
+  background-color: var(--theme-card-bg, #fff);
   color: var(--theme-card-fg, #1a1a1a);
   border: 1px solid rgba(0, 0, 0, 0.1);
   border-radius: 1rem;
@@ -49,19 +60,61 @@ p {
   line-height: 1.25;
 }
 
+.options {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+
 button {
-  display: block;
-  width: 100%;
-  margin: 0 0 1rem;
-  padding: 1rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0;
   border: none;
-  border-radius: 0.5rem;
-  background-color: var(--theme-bg-color);
-  color: var(--theme-fg-color);
+  background: none;
+  color: #656565;
+  font-size: 1rem;
+  font-weight: 500;
   cursor: pointer;
 }
 
-button:last-child {
-  margin-bottom: 0;
+.symbol {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 3rem;
+  height: 3rem;
+  border: 1px solid #d8d8d8;
+  border-radius: 50%;
+  background-color: white;
+  font-size: 1.75rem;
+  font-family: Arial, sans-serif;
+  font-weight: 300;
+  line-height: 1;
+  transition: box-shadow 0.2s;
+}
+
+button:hover .symbol {
+  box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
+}
+
+.no {
+  font-family: 'Helvetica Neue', sans-serif;
+}
+
+.yes {
+  font-family: 'Helvetica Neue', sans-serif;
+  border-color: var(--theme-bg-color);
+  background-color: var(--theme-bg-color);
+  color: var(--theme-fg-color);
+}
+
+.icon {
+  display: block;
+  transform: translateY(-0.1rem);
 }
 </style>
