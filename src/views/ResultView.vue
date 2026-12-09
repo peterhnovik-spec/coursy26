@@ -26,25 +26,26 @@ export default {
       lang: localStorage.getItem("lang") || "en",
       uiLabels: {},
       pollId: "",
-      question: { q: "", a: [] },
-      submittedAnswers: {}
+      liveBoard: {
+        activeParticiants: 0,
+        totalSwipes: 0,
+        chartLabels: [],
+        chartData: {}
+      }
     }
   },
   created: function () {
     this.pollId = this.$route.params.id
     this._onUiLabels = labels => { this.uiLabels = labels; };
-    this._onSubmittedAnswers = update => { this.submittedAnswers = update || {}; };
-    this._onQuestionUpdate = update => { this.question = update || {q: "", a: []}; };
+    this._onLiveStandings = board => { if (board) this.liveBoard = board; };
     socket.on( "uiLabels", this._onUiLabels );
-    socket.on("submittedAnswersUpdate", this._onSubmittedAnswers);
-    socket.on("questionUpdate", this._onQuestionUpdate);
+    socket.on("liveStandings", this._onLiveStandings);
     socket.emit( "getUILabels", this.lang );
     socket.emit( "joinPoll", this.pollId );
   },
   beforeUnmount: function () {
     socket.off( "uiLabels", this._onUiLabels );
-    socket.off("submittedAnswersUpdate", this._onSubmittedAnswers);
-    socket.off("questionUpdate", this._onQuestionUpdate);
+    socket.off("liveStandings", this._onLiveStandings);
   }
 }
 </script>
