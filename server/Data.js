@@ -1,7 +1,7 @@
 'use strict';
 
 import { readFileSync } from 'node:fs';
-import { calculateRoomDistribution } from './liveLeaderboard.js';
+import { PROGRAM_NAMES, calculateRoomDistribution } from './liveLeaderboard.js';
 import { calculateScores } from './Matching.js';
 
 const questions = JSON.parse(
@@ -177,8 +177,28 @@ Data.prototype.getPersonalTop3 = function(pollId, participantId) {
   }
 
   const scores = calculateScores(participant.answers, poll.questions);
-  const personalBoard = calculateRoomDistribution([scores], Object.keys(participant.answers).length);
-  return personalBoard.standings.slice(0, 3);
+  
+  const maxPossible = {};
+  for (const q of poll.questions) {
+    const ans = participant.answers[q.id];
+    if (ans !== 'Ja' && ans !== 'Nej') continue;
+    for (const [code, w] of Object.entries(q.weights || {})) {
+      maxPossible[code] = (maxPossible[code] || 0) + Math.abs(w);
+    }
+  }
+
+  const matches = Objet.keys(scores).map(code => {
+    const max = maxPossible[code] || 0;
+    const rawPercent = max > 0 ? Math.round(50 + 50 * (scores[code] / max)) : 50;
+    return {
+      code,
+      name: PROGRAM_NAMES[code] || code,
+      percent: Math.max(0, Math.min(100, rawPercent))
+    };
+  });
+
+  matches.sort((a, b) => b.percent - a.percent);
+  return matches.slice(0, 3);
 };
 
 export { Data };
