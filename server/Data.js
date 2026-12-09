@@ -187,7 +187,7 @@ Data.prototype.getPersonalTop3 = function(pollId, participantId) {
     }
   }
 
-  const matches = Objet.keys(scores).map(code => {
+  const matches = Object.keys(scores).map(code => {
     const max = maxPossible[code] || 0;
     const rawPercent = max > 0 ? Math.round(50 + 50 * (scores[code] / max)) : 50;
     return {
