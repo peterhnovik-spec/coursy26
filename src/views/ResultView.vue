@@ -2,11 +2,13 @@
   <div class="result-page">
     <h1>{{ uiLabels.resultsTitle }}</h1>    <!-- Resultat -->
 
-    <p>{{ question.q }}</p>
+    <p>
+      {{  liveBoard.activeParticipants }} deltagare • {{ liveBoard.totalSwipes }} svar totalt
+    </p>
 
     <BarsComponent
-      v-bind:labels="question.a"
-      v-bind:data="submittedAnswers"
+      v-bind:labels="liveBoard.chartLabels"
+      v-bind:data="liveBoard.chartData"
     />
   </div>
 </template>
@@ -27,7 +29,7 @@ export default {
       uiLabels: {},
       pollId: "",
       liveBoard: {
-        activeParticiants: 0,
+        activeParticipants: 0,
         totalSwipes: 0,
         chartLabels: [],
         chartData: {}
@@ -39,13 +41,13 @@ export default {
     this._onUiLabels = labels => { this.uiLabels = labels; };
     this._onLiveStandings = board => { if (board) this.liveBoard = board; };
     socket.on( "uiLabels", this._onUiLabels );
-    socket.on("liveStandings", this._onLiveStandings);
+    socket.on("liveStandingsUpdate", this._onLiveStandings);
     socket.emit( "getUILabels", this.lang );
     socket.emit( "joinPoll", this.pollId );
   },
   beforeUnmount: function () {
     socket.off( "uiLabels", this._onUiLabels );
-    socket.off("liveStandings", this._onLiveStandings);
+    socket.off("liveStandingsUpdate", this._onLiveStandings);
   }
 }
 </script>
