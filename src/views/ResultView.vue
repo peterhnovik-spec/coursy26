@@ -28,6 +28,7 @@ export default {
       lang: localStorage.getItem("lang") || "en",
       uiLabels: {},
       pollId: "",
+      personalTop3: [],
       liveBoard: {
         activeParticipants: 0,
         totalSwipes: 0,
@@ -38,16 +39,26 @@ export default {
   },
   created: function () {
     this.pollId = this.$route.params.id
+    const participantId = sessionStorage.getItem('participantId');
+    
     this._onUiLabels = labels => { this.uiLabels = labels; };
     this._onLiveStandings = board => { if (board) this.liveBoard = board; };
+    this._onPersonalResult = top3 => { this.personalTop3 = top3 || []; };
+
     socket.on( "uiLabels", this._onUiLabels );
     socket.on("liveStandingsUpdate", this._onLiveStandings);
+    socket.on("personalResult", this._onPersonalResult);
+
     socket.emit( "getUILabels", this.lang );
     socket.emit( "joinPoll", this.pollId );
+    if (participantId) {
+      socket.emit("getPersonalResult", { pollId: this.pollId, participantId });
+    }
   },
   beforeUnmount: function () {
     socket.off( "uiLabels", this._onUiLabels );
     socket.off("liveStandingsUpdate", this._onLiveStandings);
+    socket.off("personalResult", this._onPersonalResult);
   }
 }
 </script>

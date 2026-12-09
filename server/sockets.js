@@ -49,7 +49,10 @@ function sockets(io, socket, data, staticData) {
     }
     io.to(d.pollId).emit('submittedAnswersUpdate', data.getSubmittedAnswers(d.pollId));
     io.to(d.pollId).emit('liveStandingsUpdate', data.getLiveLeaderboard(d.pollId));
-  }); 
+  });
+  socket.on('getPersonalResult', function(d) {
+    socket.emit('personalResult', data.getPersonalTop3(d.pollId, d.participantId));
+  });
 }
 
 export { sockets };

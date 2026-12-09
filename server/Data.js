@@ -178,7 +178,7 @@ Data.prototype.getPersonalTop3 = function(pollId, participantId) {
 
   const scores = calculateScores(participant.answers, poll.questions);
   const personalBoard = calculateRoomDistribution([scores], Object.keys(participant.answers).length);
-  return personalBoard.slice(0, 3);
+  return personalBoard.standings.slice(0, 3);
 };
 
 export { Data };
