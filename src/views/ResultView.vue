@@ -2,6 +2,27 @@
   <div class="result-page">
     <h1>{{ uiLabels.resultsTitle }}</h1>    <!-- Resultat -->
 
+    <section v-if="personalTop3.length > 0" class="personal-result">
+      <div class="top-card">
+        <span class="badge">Din #1 Matchning:</span>
+        <h2>{{ personalTop3[0].name }}</h2>
+        <p class="match-percent">{{ personalTop3[0].percent }}% match</p>
+      </div>
+
+      <div class="runners-up">
+        <div v-if="personalTop3[1]" class="runner-card">
+          <strong>#2 {{ personalTop3[1].name }}</strong>
+          <span>{{ personalTop3[1].percent }}%</span>
+        </div>
+        <div v-if="personalTop3[2]" class="runner-card">
+          <strong>#3 {{ personalTop3[2].name }}</strong>
+          <span>{{ personalTop3[2].percent }}%</span>
+        </div>
+      </div>
+    </section>
+
+    <h2>Live-fördelning i rummet</h2>
+
     <p>
       {{  liveBoard.activeParticipants }} deltagare • {{ liveBoard.totalSwipes }} svar totalt
     </p>
@@ -80,5 +101,51 @@ p {
   margin-bottom: 2rem;
   font-size: 1.25rem;
   line-height: 1.5;
+}
+
+.personal-result {
+  margin-bottom: 2.5rem;
+}
+
+.top-card {
+  background-color: var(--theme-bg-color);
+  color: var(--theme-fg-color);
+  padding: 1.5rem;
+  border-radius: 0.75rem;
+  text-align: center;
+  margin-bottom: 1rem;
+}
+
+.badge {
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  opacity: 0.9;
+}
+
+.top-card h2 {
+  margin: 0.5rem 0;
+  font-size: 1.75rem;
+}
+
+.match-percent {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.runners-up {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.runner-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 1.25rem;
+  background: white;
+  border: 1px solid #d8d8d8;
+  border-radius: 0.5rem;
 }
 </style>
