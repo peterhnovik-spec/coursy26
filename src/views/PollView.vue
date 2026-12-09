@@ -76,9 +76,10 @@ export default {
         participantId: sessionStorage.getItem('participantId'),
       questionId: this.question.id,
   });
-  this.currentIndex= this.currentIndex + 1;
-  if (this.currentIndex >= this.questions.length) {
-    this.$router.push("/result/" + this.pollId);
+    this.currentIndex= this.currentIndex + 1;
+      if (this.currentIndex >= this.questions.length) {
+        this.$router.push("/result/" + this.pollId);
+      }
     }
   }
 }

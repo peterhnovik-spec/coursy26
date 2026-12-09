@@ -167,6 +167,19 @@ Data.prototype.getLiveLeaderboard = function(pollId) {
   return calculateRoomDistribution(scoresList, totalSwipes);
 }
 
+Data.prototype.getPersonalTop3 = function(pollId, participantId) {
+  if (!this.pollExists(pollId) || !participantId) return [];
+
+  const poll = this.polls[pollId];
+  const participant = poll.participants.find(p => p.id === participantId);
+  if (!participant || Object.keys(participant.answers || {}).length === 0) {
+    return [];
+  }
+
+  const scores = calculateScores(participant.answers, poll.questions);
+  const personalBoard = calculateRoomDistribution([scores], Object.keys(participant.answers).length);
+  return personalBoard.slice(0, 3);
+};
 
 export { Data };
 
