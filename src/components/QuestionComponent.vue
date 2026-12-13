@@ -1,22 +1,24 @@
 <template>
-  <section class="question-card">
-    <p>{{ question.q }}</p>
-  </section>
+  <SwipeCard ref="card" @swiped="onSwiped">
+    <section class="question-card">
+      <p>{{ question.q }}</p>
+    </section>
+  </SwipeCard>
 
   <section class="options">
-    <button type="button" @click="answer('Nej')">
+    <button type="button" @click="$refs.card.fly('nej')">
       <span class="symbol no">×</span>
       Nej
     </button>
 
-    <button type="button" @click="answer('Vet inte')">
+    <button type="button" @click="$refs.card.fly('vet_ej')">
       <span class="symbol">
         <span class="icon">→</span>
       </span>
       Osäker
     </button>
 
-    <button type="button" @click="answer('Ja')">
+    <button type="button" @click="$refs.card.fly('ja')">
       <span class="symbol yes">
         <span class="icon">♥</span>
       </span>
@@ -26,8 +28,15 @@
 </template>
 
 <script>
+import SwipeCard from '@/components/SwipeCard.vue';
+
+const SWIPE_ANSWERS = { ja: "Ja", nej: "Nej", vet_ej: "Vet inte" };
+
 export default {
   name: 'QuestionComponent',
+  components: {
+    SwipeCard
+  },
   props: {
     question: {
       type: Object,
@@ -36,8 +45,8 @@ export default {
   },
   emits: ["answer"],
   methods: {
-    answer(answer) {
-      this.$emit("answer", answer);
+    onSwiped(direction) {
+      this.$emit("answer", SWIPE_ANSWERS[direction]);
     }
   }
 };
