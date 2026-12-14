@@ -10,9 +10,8 @@
     <main>
       <h1>Omröstning</h1>
 
-      <SwipeCard v-if="question" :key="question.id" @swiped="onSwiped">
-        <QuestionComponent :question="question" @answer="submitAnswer" />
-      </SwipeCard>
+      <QuestionComponent v-if="question" :key="question.id" :question="question" @answer="submitAnswer"
+        @swiped="onSwiped" />
       <p v-else>Tack, du har svarat på alla frågor!</p>
     </main>
   </div>
@@ -21,7 +20,6 @@
 <script>
 // @ is an alias to /src
 import QuestionComponent from '@/components/QuestionComponent.vue';
-import SwipeCard from '@/components/SwipeCard.vue';
 import questions from '../../server/question_bank.json';
 import socket from '@/socket';
 
@@ -30,8 +28,7 @@ const SWIPE_ANSWERS = { ja: "Ja", nej: "Nej", vet_ej: "Vet inte" };
 export default {
   name: 'PollView',
   components: {
-    QuestionComponent,
-    SwipeCard
+    QuestionComponent
   },
   data: function () {
     return {
@@ -52,14 +49,14 @@ export default {
     this.pollId = this.$route.params.id;
     this._onSubmittedAnswers = answers => { this.submittedAnswers = answers || {}; };
     this._onUiLabels = labels => { this.uiLabels = labels; };
-    socket.on( "submittedAnswersUpdate", this._onSubmittedAnswers );
-    socket.on( "uiLabels", this._onUiLabels );
-    socket.emit( "getUILabels", this.lang );
-    socket.emit( "joinPoll", this.pollId );
+    socket.on("submittedAnswersUpdate", this._onSubmittedAnswers);
+    socket.on("uiLabels", this._onUiLabels);
+    socket.emit("getUILabels", this.lang);
+    socket.emit("joinPoll", this.pollId);
   },
   beforeUnmount: function () {
-    socket.off( "submittedAnswersUpdate", this._onSubmittedAnswers );
-    socket.off( "uiLabels", this._onUiLabels );
+    socket.off("submittedAnswersUpdate", this._onSubmittedAnswers);
+    socket.off("uiLabels", this._onUiLabels);
   },
   methods: {
     onSwiped: function (direction) {
@@ -69,14 +66,14 @@ export default {
       if (!this.question) {
         return;
       }
-    
+
       socket.emit("submitAnswer", {
-        pollId: this.pollId, 
+        pollId: this.pollId,
         answer: answer,
         participantId: sessionStorage.getItem('participantId'),
-      questionId: this.question.id,
-  });
-    this.currentIndex= this.currentIndex + 1;
+        questionId: this.question.id,
+      });
+      this.currentIndex = this.currentIndex + 1;
       if (this.currentIndex >= this.questions.length) {
         this.$router.push("/result/" + this.pollId);
       }

@@ -1,7 +1,9 @@
 <template>
-  <section class="question-card">
-    <p>{{ question.q }}</p>
-  </section>
+  <SwipeCard @swiped="$emit('swiped', $event)">
+    <section class="question-card">
+      <p>{{ question.q }}</p>
+    </section>
+  </SwipeCard>
 
   <section class="options">
     <button type="button" @click="answer('Nej')">
@@ -26,15 +28,19 @@
 </template>
 
 <script>
+import SwipeCard from '@/components/SwipeCard.vue';
 export default {
   name: 'QuestionComponent',
+  components: {
+    SwipeCard
+  },
   props: {
     question: {
       type: Object,
       required: true
     }
   },
-  emits: ["answer"],
+  emits: ["answer", "swiped"],
   methods: {
     answer(answer) {
       this.$emit("answer", answer);
