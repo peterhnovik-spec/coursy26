@@ -1,9 +1,17 @@
 <template>
-  <SwipeCard ref="card" @swiped="onSwiped">
-    <section class="question-card">
-      <p>{{ question.q }}</p>
+  <div class="deck">
+    <!-- Nästa kort, synligt bakom det främre -->
+    <section v-if="nextQuestion" class="question-card behind" aria-hidden="true">
+      <p>{{ nextQuestion.q }}</p>
     </section>
-  </SwipeCard>
+
+    <!-- Nuvarande kort, det enda som rör sig -->
+    <SwipeCard ref="card" class="front" @swiped="onSwiped">
+      <section class="question-card">
+        <p>{{ question.q }}</p>
+      </section>
+    </SwipeCard>
+  </div>
 
   <section class="options">
     <button type="button" @click="$refs.card.fly('nej')">
@@ -41,6 +49,10 @@ export default {
     question: {
       type: Object,
       required: true
+    },
+    nextQuestion: {
+      type: Object,
+      default: null
     }
   },
   emits: ["answer"],
@@ -53,13 +65,34 @@ export default {
 </script>
 
 <style scoped>
+.deck {
+  display: grid;
+}
+
+/* Båda korten hamnar i samma ruta */
+.deck > * {
+  grid-area: 1 / 1;
+}
+
+.front {
+  position: relative;
+  z-index: 1;
+}
+
 .question-card {
+  box-sizing: border-box;
+  height: 100%;
   background-color: var(--theme-card-bg, #fff);
   color: var(--theme-card-fg, #1a1a1a);
   border: 1px solid rgba(0, 0, 0, 0.1);
   border-radius: 1rem;
   padding: 2rem;
   box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+}
+
+/* Gör att nästa kort skymtar under det främre */
+.behind {
+  transform: translateY(0.75rem) scale(0.96);
 }
 
 p {

@@ -14,6 +14,7 @@
         v-if="question"
         :key="question.id"
         :question="question"
+        :next-question="questions[currentIndex + 1]"
         @answer="submitAnswer"
       />
       <p v-else>Tack, du har svarat på alla frågor!</p>
