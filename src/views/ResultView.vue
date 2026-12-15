@@ -1,6 +1,6 @@
 <template>
   <div class="result-page">
-    <h1>{{ uiLabels.resultsTitle }}</h1>    <!-- Resultat -->
+    <h1>{{ uiLabels.resultsTitle }}</h1> <!-- Resultat -->
 
     <section v-if="personalTop3.length > 0" class="personal-result">
       <div class="top-card">
@@ -24,13 +24,10 @@
     <h2>Live-fördelning i rummet</h2>
 
     <p>
-      {{  liveBoard.activeParticipants }} deltagare • {{ liveBoard.totalSwipes }} svar totalt
+      {{ liveBoard.activeParticipants }} deltagare • {{ liveBoard.totalSwipes }} svar totalt
     </p>
 
-    <BarsComponent
-      v-bind:labels="liveBoard.chartLabels"
-      v-bind:data="liveBoard.chartData"
-    />
+    <BarsComponent v-bind:labels="liveBoard.chartLabels" v-bind:data="liveBoard.chartData" />
   </div>
 </template>
 
@@ -61,23 +58,23 @@ export default {
   created: function () {
     this.pollId = this.$route.params.id
     const participantId = sessionStorage.getItem('participantId');
-    
+
     this._onUiLabels = labels => { this.uiLabels = labels; };
     this._onLiveStandings = board => { if (board) this.liveBoard = board; };
     this._onPersonalResult = top3 => { this.personalTop3 = top3 || []; };
 
-    socket.on( "uiLabels", this._onUiLabels );
+    socket.on("uiLabels", this._onUiLabels);
     socket.on("liveStandingsUpdate", this._onLiveStandings);
     socket.on("personalResult", this._onPersonalResult);
 
-    socket.emit( "getUILabels", this.lang );
-    socket.emit( "joinPoll", this.pollId );
+    socket.emit("getUILabels", this.lang);
+    socket.emit("joinPoll", this.pollId);
     if (participantId) {
       socket.emit("getPersonalResult", { pollId: this.pollId, participantId });
     }
   },
   beforeUnmount: function () {
-    socket.off( "uiLabels", this._onUiLabels );
+    socket.off("uiLabels", this._onUiLabels);
     socket.off("liveStandingsUpdate", this._onLiveStandings);
     socket.off("personalResult", this._onPersonalResult);
   }
@@ -87,9 +84,9 @@ export default {
 
 <style scoped>
 .result-page {
-  max-width: 40rem;
+  width: 95%;
   margin: 0 auto;
-  padding: 2rem;
+  padding: 2rem 1rem;
 }
 
 h1 {
@@ -147,5 +144,14 @@ p {
   background: white;
   border: 1px solid #d8d8d8;
   border-radius: 0.5rem;
+}
+
+.result-page>h1,
+.result-page>h2,
+.result-page>p,
+.personal-result {
+  max-width: 36rem;
+  margin-left: auto;
+  margin-right: auto;
 }
 </style>

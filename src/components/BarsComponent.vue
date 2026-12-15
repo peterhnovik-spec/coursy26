@@ -1,10 +1,10 @@
 <template>
   <div class="wrapper">
     <div class="bar-container" v-for="(item, index) in labels" v-bind:key="'a' + index">
-      <div class="bar" v-bind:style="{ height: (data?.[item] || 0) * 2 + 'rem' }">
+      <div class="bar" v-bind:style="{ height: (data?.[item] || 0) * scale + 'rem' }">
         <span> {{ data?.[item] || 0 }} </span>
       </div>
-      <div class="label">
+      <div class="label" lang="sv">
         {{ item }}
       </div>
     </div>
@@ -17,6 +17,21 @@ export default {
   props: {
     labels: Array,
     data: Object
+  },
+  computed: {
+    scale() {
+      let highest = 0;
+
+      for (const item of this.labels || []) {
+        const value = this.data?.[item] || 0;
+
+        if (value > highest) {
+          highest = value;
+        }
+      }
+
+      return Math.min(2, 12 / (highest || 1));
+    }
   }
 }
 </script>
@@ -35,7 +50,7 @@ export default {
   flex-direction: column;
   justify-content: flex-end;
   flex: 1;
-  min-width: 0;
+  min-width: 7rem;
   text-align: center;
 }
 
@@ -57,7 +72,9 @@ export default {
   height: 8rem;
   margin-top: 0.75rem;
   overflow-y: auto;
-  overflow-wrap: anywhere;
+  overflow-wrap: normal;
+  word-break: normal;
+  hyphens: auto;
   font-size: 0.875rem;
   line-height: 1.4;
 }

@@ -36,10 +36,6 @@
 </template>
 
 <script>
-import SwipeCard from '@/components/SwipeCard.vue';
-
-const SWIPE_ANSWERS = { ja: "Ja", nej: "Nej", vet_ej: "Vet inte" };
-
 export default {
   name: 'QuestionComponent',
   components: {
@@ -55,7 +51,7 @@ export default {
       default: null
     }
   },
-  emits: ["answer"],
+  emits: ["answer", "swiped"],
   methods: {
     onSwiped(direction) {
       this.$emit("answer", SWIPE_ANSWERS[direction]);
