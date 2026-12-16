@@ -1,23 +1,27 @@
 <template>
   <div class="poll-layout">
-    <aside>
-      <p class="brand-name">UPPSALA UNIVERSITET</p>
-      <p>INGENJÖRSVETENSKAP</p>
+    <header class="topbar">
+      <div>
+        <p class="brand-name">UPPSALA UNIVERSITET</p>
+        <p class="brand-sub">INGENJÖRSVETENSKAP</p>
+      </div>
 
       <router-link to="/">← Till startsidan</router-link>
-    </aside>
+    </header>
 
     <main>
-      <h1>Omröstning</h1>
+      <h1>Vilken ingenjör är du?</h1>
 
-      <QuestionComponent
-        v-if="question"
-        :key="question.id"
-        :question="question"
-        :next-question="questions[currentIndex + 1]"
-        @answer="submitAnswer"
-      />
-      <p v-else>Tack, du har svarat på alla frågor!</p>
+      <div class="question-area">
+        <QuestionComponent
+          v-if="question"
+          :key="question.id"
+          :question="question"
+          :next-question="questions[currentIndex + 1]"
+          @answer="submitAnswer"
+        />
+        <p v-else>Tack, du har svarat på alla frågor!</p>
+      </div>
     </main>
   </div>
 </template>
@@ -71,9 +75,9 @@ export default {
         pollId: this.pollId,
         answer: answer,
         participantId: sessionStorage.getItem('participantId'),
-      questionId: this.question.id,
-  });
-    this.currentIndex= this.currentIndex + 1;
+        questionId: this.question.id,
+      });
+      this.currentIndex = this.currentIndex + 1;
       if (this.currentIndex >= this.questions.length) {
         this.$router.push("/result/" + this.pollId);
       }
@@ -84,15 +88,24 @@ export default {
 
 <style scoped>
 .poll-layout {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
+  display: flex;
+  flex-direction: column;
   min-height: 100vh;
 }
 
-aside {
-  padding: 3rem;
+.topbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 2rem;
   background-color: var(--theme-bg-color);
   color: var(--theme-fg-color);
+}
+
+.topbar p {
+  margin: 0;
 }
 
 .brand-name {
@@ -100,35 +113,65 @@ aside {
   font-size: 1.5rem;
 }
 
-aside a {
-  display: block;
-  margin-top: 2rem;
+.topbar a {
   color: inherit;
 }
 
 main {
-  width: 100%;
-  max-width: 40rem;
-  margin: 0 auto;
-  padding: 3rem;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1.5rem;
+  text-align: center;
 }
 
 h1 {
+  margin: 0 0 2rem;
   font-size: 3rem;
 }
 
-@media (max-width: 50rem) {
-  .poll-layout {
-    grid-template-columns: 1fr;
-  }
+.question-area {
+  width: 100%;
+  max-width: 48rem;
+  font-size: 1.5rem;
+}
 
-  aside,
-  main {
-    padding: 1.5rem;
+/* :deep() når in i QuestionComponent trots scoped */
+.question-area :deep(button) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-width: 9rem;
+  min-height: 6rem;
+  margin: 0.5rem;
+  padding: 1rem 2rem;
+  font-size: 1.5rem;
+  cursor: pointer;
+}
+
+.question-area :deep(button svg),
+.question-area :deep(button img) {
+  width: 3rem;
+  height: 3rem;
+}
+
+@media (max-width: 50rem) {
+  .topbar {
+    padding: 1rem 1.5rem;
   }
 
   h1 {
     font-size: 2.5rem;
+  }
+
+  .question-area :deep(button) {
+    min-width: 6rem;
+    min-height: 5rem;
+    margin: 0.25rem;
+    padding: 0.75rem 1rem;
   }
 }
 </style>
