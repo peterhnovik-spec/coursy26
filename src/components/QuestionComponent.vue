@@ -7,17 +7,15 @@
 
     <!-- Nuvarande kort, det enda som rör sig -->
     <SwipeCard ref="card" class="front" @swiped="onSwiped">
-      <SwipeCard @swiped="$emit('swiped', $event)">
-    <section class="question-card">
-          <p>{{ question.q }}</p>
-        </section>
+      <section class="question-card">
+        <p>{{ question.q }}</p>
+      </section>
     </SwipeCard>
   </div>
-  </SwipeCard>
 
   <section class="options">
     <button type="button" @click="$refs.card.fly('nej')">
-      <span class="symbol no">×</span>
+      <span class="symbol">×</span>
       Nej
     </button>
 
@@ -38,6 +36,15 @@
 </template>
 
 <script>
+import SwipeCard from './SwipeCard.vue'; // justera sökvägen vid behov
+
+// Översätter riktning till svar
+const SWIPE_ANSWERS = {
+  right: 'ja',
+  left: 'nej',
+  down: 'vet_ej'
+};
+
 export default {
   name: 'QuestionComponent',
   components: {
@@ -53,10 +60,11 @@ export default {
       default: null
     }
   },
-  emits: ["answer", "swiped"],
+  emits: ['answer'],
   methods: {
-    onSwiped(direction) {
-      this.$emit("answer", SWIPE_ANSWERS[direction]);
+    onSwiped(value) {
+      // Fungerar både om SwipeCard skickar en riktning och ett färdigt svar
+      this.$emit('answer', SWIPE_ANSWERS[value] ?? value);
     }
   }
 };
@@ -131,8 +139,8 @@ button {
   border: 1px solid #d8d8d8;
   border-radius: 50%;
   background-color: white;
+  font-family: 'Helvetica Neue', Arial, sans-serif;
   font-size: 1.75rem;
-  font-family: Arial, sans-serif;
   font-weight: 300;
   line-height: 1;
   transition: box-shadow 0.2s;
@@ -142,12 +150,7 @@ button:hover .symbol {
   box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
 }
 
-.no {
-  font-family: 'Helvetica Neue', sans-serif;
-}
-
 .yes {
-  font-family: 'Helvetica Neue', sans-serif;
   border-color: var(--theme-bg-color);
   background-color: var(--theme-bg-color);
   color: var(--theme-fg-color);
