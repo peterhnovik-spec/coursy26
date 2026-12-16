@@ -62,18 +62,18 @@ function calculateRoomDistribution(participantScoresList = [], totalSwipes = 0) 
         };
     });
 
-    standings.sort((a, b) => b.percent - a.percent || b.firstPlaceVotes - a.firstPlaceVotes);
+
 
     const chartLabels = standings.map(item => item.name);
     const chartData = {};
     for (const item of standings) {
-        chartData[item.name] = item.percent;
+        chartData[item.name] = item.firstPlaceVotes;
     }
 
     return {
         activeParticipants: participantScoresList.length,
         totalSwipes,
-        leader: grandTotal > 0 ? standings[0] : null,
+        leader: grandTotal > 0 ? [...standings].sort((a, b) => b.firstPlaceVotes - a.firstPlaceVotes)[0] : null,
         standings,
         chartLabels,
         chartData
