@@ -40,9 +40,12 @@ import SwipeCard from './SwipeCard.vue'; // justera sökvägen vid behov
 
 // Översätter riktning till svar
 const SWIPE_ANSWERS = {
-  right: 'ja',
-  left: 'nej',
-  down: 'vet_ej'
+  right: 'Ja',
+  ja: 'Ja',
+  left: 'Nej',
+  nej: 'Nej',
+  down: 'Vet inte',
+  vet_ej: 'Vet inte'
 };
 
 export default {
