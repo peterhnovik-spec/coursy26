@@ -30,7 +30,7 @@
 // @ is an alias to /src
 import QuestionComponent from '@/components/QuestionComponent.vue';
 import questions from '../../server/question_bank.json';
-import socket from '@/socket';
+import socket, { getParticipantId } from '@/socket';
 
 export default {
   name: 'PollView',
@@ -74,7 +74,7 @@ export default {
       socket.emit("submitAnswer", {
         pollId: this.pollId,
         answer: answer,
-        participantId: sessionStorage.getItem('participantId'),
+        participantId: getParticipantId(),
         questionId: this.question.id,
       });
       this.currentIndex = this.currentIndex + 1;
