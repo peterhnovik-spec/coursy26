@@ -7,11 +7,13 @@
 
     <!-- Nuvarande kort, det enda som rör sig -->
     <SwipeCard ref="card" class="front" @swiped="onSwiped">
-      <section class="question-card">
-        <p>{{ question.q }}</p>
-      </section>
+      <SwipeCard @swiped="$emit('swiped', $event)">
+    <section class="question-card">
+          <p>{{ question.q }}</p>
+        </section>
     </SwipeCard>
   </div>
+  </SwipeCard>
 
   <section class="options">
     <button type="button" @click="$refs.card.fly('nej')">
@@ -36,10 +38,6 @@
 </template>
 
 <script>
-import SwipeCard from '@/components/SwipeCard.vue';
-
-const SWIPE_ANSWERS = { ja: "Ja", nej: "Nej", vet_ej: "Vet inte" };
-
 export default {
   name: 'QuestionComponent',
   components: {
@@ -55,7 +53,7 @@ export default {
       default: null
     }
   },
-  emits: ["answer"],
+  emits: ["answer", "swiped"],
   methods: {
     onSwiped(direction) {
       this.$emit("answer", SWIPE_ANSWERS[direction]);
