@@ -9,6 +9,11 @@
         <p class="match-percent">{{ personalTop3[0].percent }}% match</p>
       </div>
 
+       <div v-if="topProgramInfo" class="program-info">
+        <p>{{ topProgramInfo.description }}</p>
+        <a :href="topProgramInfo.url" target="_blank" rel="noopener noreferrer">Läs mer här</a>
+      </div>
+
       <div class="runners-up">
         <div v-if="personalTop3[1]" class="runner-card">
           <strong>#2 {{ personalTop3[1].name }}</strong>
@@ -34,7 +39,8 @@
 <script>
 // @ is an alias to /src
 import BarsComponent from '@/components/BarsComponent.vue';
-import socket from '@/socket';
+import socket, { getParticipantId } from '@/socket';
+import programInfo from '@/data/programInfo.js';
 
 export default {
   name: 'ResultView',
@@ -55,9 +61,15 @@ export default {
       }
     }
   },
+  computed: {
+    topProgramInfo() {
+      return programInfo[this.personalTop3[0]?.code] || null;
+    }
+  },
+
   created: function () {
     this.pollId = this.$route.params.id
-    const participantId = sessionStorage.getItem('participantId');
+    const participantId =  getParticipantId();
 
     this._onUiLabels = labels => { this.uiLabels = labels; };
     this._onLiveStandings = board => { if (board) this.liveBoard = board; };
@@ -154,4 +166,22 @@ p {
   margin-left: auto;
   margin-right: auto;
 }
+
+.program-info {
+  margin-bottom: 1rem;
+  padding: 1rem 1.5rem;
+  border: 1px solid #ddd;
+  border-radius: 0.75rem;
+}
+
+.program-info p {
+  margin: 0 0 0.75rem;
+  font-size: 1rem;
+}
+
+.program-info a {
+  font-weight: 700;
+}
+
+
 </style>
