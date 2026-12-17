@@ -53,6 +53,9 @@ function sockets(io, socket, data, staticData) {
   socket.on('getPersonalResult', function(d) {
     socket.emit('personalResult', data.getPersonalTop3(d.pollId, d.participantId));
   });
+  socket.on('getPeerMatches', function(d) {
+    socket.emit('peerMatches', data.getPeerMatches(d.pollId, d.participantId));
+  });
 }
 
 export { sockets };

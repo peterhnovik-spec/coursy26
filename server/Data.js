@@ -201,6 +201,49 @@ Data.prototype.getPersonalTop3 = function(pollId, participantId) {
   return matches.slice(0, 3);
 };
 
+Data.prototype.getPeerMatches = function(pollId, participantId) {
+  if (!this.pollExists(pollId) || !participantId) return [];
+
+  const poll = this.polls[pollId];
+  const me = poll.participants.find(p => p.id === participantId);
+  if (!me || Object.keys(me.answers || {}).length === 0) return [];
+
+  const matches = [];
+
+  for (const other of poll.participants) {
+    if (other.id === participantId) continue;
+    const otherAnswers = other.answers || {};
+    if (Object.keys(otherAnswers).length === 0) continue;
+
+    let shared = 0;
+    let similarity = 0;
+
+    for (const [qId, myAns] of Object.entries(me.answers)) {
+      const otherAns = otherAnswers[qId];
+      if (!otherAns) continue;
+      shared += 1;
+      if (myAns === otherAns) {
+        similarity += 1;
+      } else if (myAns === 'Vet inte' || otherAns === 'Vet inte') {
+        similarity += 0.5;
+      }
+    }
+
+    if (shared === 0) continue;
+
+    const topProgram = this.getPersonalTop3(pollId, other.id)[0]?.name || '';
+    matches.push({
+      id: other.id,
+      name: other.name || 'Deltagare',
+      percent: Math.round((similarity / shared) * 100),
+      topProgram
+    });
+  }
+
+  matches.sort((a, b) => b.percent - a.percent);
+  return matches.slice(0, 5);
+};
+
 export { Data };
 
 
