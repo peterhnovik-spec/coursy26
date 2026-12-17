@@ -28,6 +28,16 @@ const router = createRouter({
       path: '/result/:id',
       name: 'ResultView',
       component: () => import('../views/ResultView.vue')
+    },
+    {
+      path: '/faq',
+      name: 'FAQ',
+      component: () => import('../views/FAQView.vue')
+    },
+    {
+      path: '/about',
+      name: 'About',
+      component: () => import('../views/AboutView.vue')
     }
   ]
 })
