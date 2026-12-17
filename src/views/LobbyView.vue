@@ -16,6 +16,12 @@
     <div v-if="joined" class="waiting">
       <h2>{{ uiLabels.waitingTitle }}</h2>
       <p>{{ uiLabels.waitingMessage }}</p>
+      <p class="count"> {{ participants.length }} i lobbyn:</p>
+      <ul class="participant-list">
+        <li v-for="p in participants" :key="p.id || p.name">
+          {{ p.name }}
+        </li>
+      </ul>
     </div>
   </div>
 </template>
@@ -37,21 +43,29 @@ export default {
   },
   created: function () {
     this.pollId = this.$route.params.id;
-
     getParticipantId();
 
-    
-    socket.on("uiLabels", labels => this.uiLabels = labels);
-    socket.on("participantsUpdate", p => this.participants = p);
-    socket.on("startPoll", () => this.$router.push("/poll/" + this.pollId));
+    this._onUiLabels = labels => { this.uiLabels = labels; };
+    this._onParticipants = p => { this.participants = p || []; };
+    this.onStartPoll = () => { this.$router.push("/poll/" + this.pollId); };
+
+    socket.on("uiLabels", this._onUiLabels);
+    socket.on("participantsUpdate", this._onParticipants);
+    socket.on("startPoll", this.onStartPoll);
     socket.emit("joinPoll", this.pollId);
     socket.emit("getUILabels", this.lang);
   },
+  beforeUnmount: function () {
+    socket.off("uiLabels", this._onUiLabels);
+    socket.off("participantsUpdate", this._onParticipants);
+    socket.off("startPoll", this.onStartPoll);
+  },
   methods: {
     participateInPoll: function () {
+      if (!this.userName.trim()) return;
       socket.emit("participateInPoll", {
         pollId: this.pollId,
-        name: this.userName,
+        name: this.userName.trim(),
         participantId: getParticipantId()
       });
 
@@ -134,5 +148,27 @@ div.waiting {
   font-family: 'Inter', Arial, sans-serif;
   font-size: 1rem;
   line-height: 1.5;
+}
+
+.count {
+  margin-top: 1rem;
+  font-weight: 600;
+}
+
+.participant-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  list-style: none;
+  padding: 0;
+  margin: 0.5rem 0 0;
+}
+
+.participant-list li {
+  padding: 0.35rem 0.8rem;
+  border-radius: 999px;
+  background-color: var(--theme-bg-color);
+  color: var(--theme-fg-color);
+  font-size: 0.85rem;
 }
 </style>
