@@ -28,7 +28,15 @@
           {{ uiLabels.createTitle }} <!-- Skapa omröstning -->
         </button>
       </section>
-
+      <section v-if="pollCreated" class="participants-box">
+        <h2>Anslutna deltagare ({{ participants.length }})</h2>
+        <p v-if="participants.length == 0">Väntar på att deltagare går med...</p>
+        <ul v-else class="participant-list">
+          <li v-for="p in participants" :key="p.id || p.name">
+            {{ p.name || 'Deltagare' }}
+          </li>
+        </ul>
+      </section>
       <section>
         <h2> {{ uiLabels.startStep }}</h2> <!-- 2. Starta omröstningen -->
 
@@ -54,15 +62,32 @@ export default {
       lang: localStorage.getItem("lang") || "en",
       pollId: "",
       pollData: {},
+      participants: [],
+      pollCreated: false,
       uiLabels: {},
     }
   },
+
   created: function () {
-    socket.on("uiLabels", labels => this.uiLabels = labels);
-    socket.on("pollData", data => this.pollData = data);
-    socket.on("participantsUpdate", p => this.pollData.participants = p);
+    this._onUiLabels = labels => { this.uiLabels = labels; };
+    this._onPollData = data => {
+      this.pollData = data || {};
+      this.participants = data?.participants || [];
+    };
+    this._onParticipants = p => { this.participants = p || []; };
+
+    socket.on("uiLabels", this._onUiLabels);
+    socket.on("pollData", this._onPollData);
+    socket.on("participantsUpdate", this._onParticipants);
     socket.emit("getUILabels", this.lang);
   },
+
+  beforeUnmount: function () {
+    socket.off("uiLabels", this._onUiLabels);
+    socket.off("pollData", this._onPollData);
+    socket.off("participantsUpdate", this._onParticipants);
+  },
+
   methods: {
     switchLanguage: function () {
       if (this.lang === "en") {
@@ -75,8 +100,10 @@ export default {
     },
 
     createPoll: function () {
+      if (!this.pollId.trim()) return;
       socket.emit("createPoll", { pollId: this.pollId, lang: this.lang });
       socket.emit("joinPoll", this.pollId);
+      this.pollCreated = true;
     },
 
     startPoll: function () {
@@ -176,4 +203,29 @@ main a {
     font-size: 2.5rem;
   }
 }
+
+.participants-box {
+  margin-top: 1.25rem;
+  padding: 1.25rem;
+  border-left: 0.25rem solid var(--theme-bg-color);
+  border-radius: 0.5rem;
+}
+
+.participant-list {
+  display: list;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.participant-list li {
+  padding: 0.4rem 0.85rem;
+  border-radius: 999px;
+  background-color: var(--theme-bg-color);
+  color: var(--theme-fg-color);
+  font-size: 0.95rem;
+}
+
 </style>
