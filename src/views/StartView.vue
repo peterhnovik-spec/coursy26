@@ -27,8 +27,8 @@
           {{ uiLabels.createPoll }}
         </router-link>
 
-        <a href="">{{ uiLabels.about }}</a>
-        <a href="">FAQ</a>
+        <router-link to="/about">{{ uiLabels.about }}</router-link>
+        <router-link to="/faq">FAQ</router-link>
       </ResponsiveNav>
     </header>
 
