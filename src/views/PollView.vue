@@ -2,25 +2,26 @@
   <div class="poll-layout">
     <header class="topbar">
       <div>
-        <p class="brand-name">UPPSALA UNIVERSITET</p>
-        <p class="brand-sub">INGENJÖRSVETENSKAP</p>
+        <p class="brand-name">{{ uiLabels.brandName }}</p>
+        <p class="brand-sub">{{ uiLabels.brandSubject }}</p>
       </div>
 
-      <router-link to="/">← Till startsidan</router-link>
+      <div class="header-actions">
+        <button type="button" class="language-button" @click="switchLanguage">
+          {{ uiLabels.changeLanguage }}
+        </button>
+
+        <router-link to="/">← {{ uiLabels.backHome }}</router-link>
+      </div>
     </header>
 
     <main>
-      <h1>Vilken ingenjör är du?</h1>
+      <h1>{{ uiLabels.pollTitle }}</h1> <!-- Vilken ingengör är du? -->
 
       <div class="question-area">
-        <QuestionComponent
-          v-if="question"
-          :key="question.id"
-          :question="question"
-          :next-question="questions[currentIndex + 1]"
-          @answer="submitAnswer"
-        />
-        <p v-else>Tack, du har svarat på alla frågor!</p>
+        <QuestionComponent v-if="question" :key="question.id" :question="question" :ui-labels="uiLabels"
+          :next-question="questions[currentIndex + 1]" @answer="submitAnswer" />
+        <p v-else>{{ uiLabels.pollFinished }}</p> <!-- Tack, du har svarat på alla frågor! -->
       </div>
     </main>
   </div>
@@ -66,6 +67,17 @@ export default {
     socket.off("uiLabels", this._onUiLabels);
   },
   methods: {
+    switchLanguage: function () {
+      if (this.lang === "en") {
+        this.lang = "sv";
+      } else {
+        this.lang = "en";
+      }
+
+      localStorage.setItem("lang", this.lang);
+      socket.emit("getUILabels", this.lang);
+    },
+
     submitAnswer: function (answer) {
       if (!this.question) {
         return;
@@ -87,6 +99,23 @@ export default {
 </script>
 
 <style scoped>
+.header-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.language-button {
+  padding: 0.75rem 1rem;
+  border: 1px solid white;
+  border-radius: 0.5rem;
+  background-color: transparent;
+  color: white;
+  font: inherit;
+  cursor: pointer;
+}
+
 .poll-layout {
   display: flex;
   flex-direction: column;

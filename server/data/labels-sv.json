@@ -30,5 +30,16 @@
 	"questionIndex": "Frågans index (första frågan är 0)",
 	"runQuestion": "Visa vald fråga",
 	"viewResults": "Visa resultat",
-	"resultsTitle": "Resultat"
+	"resultsTitle": "Resultat",
+	"pollTitle": "Vilken ingenjör är du?",
+	"pollFinished": "Tack, du har svarat på alla frågor!",
+	"answerNo": "Nej",
+	"answerUnsure": "Osäker",
+	"answerYes": "Ja",
+	"bestMatch": "Din #1 matchning:",
+	"matchLabel": "matchning",
+	"readMore": "Läs mer här",
+	"roomDistribution": "Live-fördelning i rummet",
+	"participantsLabel": "deltagare",
+	"totalAnswersLabel": "svar totalt"
 }

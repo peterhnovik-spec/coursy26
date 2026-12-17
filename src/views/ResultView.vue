@@ -1,38 +1,54 @@
 <template>
   <div class="result-page">
+    <div class="language-controls">
+      <button type="button" class="language-button" @click="switchLanguage">
+        {{ uiLabels.changeLanguage }}
+      </button>
+    </div>
     <h1>{{ uiLabels.resultsTitle }}</h1> <!-- Resultat -->
 
     <section v-if="personalTop3.length > 0" class="personal-result">
       <div class="top-card">
-        <span class="badge">Din #1 Matchning:</span>
-        <h2>{{ personalTop3[0].name }}</h2>
-        <p class="match-percent">{{ personalTop3[0].percent }}% match</p>
+        <span class="badge">{{ uiLabels.bestMatch }}</span> <!--  Din #1 matchning -->
+        <h2>
+          {{ uiLabels.programNames?.[personalTop3[0].name] || personalTop3[0].name }}
+        </h2>
+        <p class="match-percent">
+          {{ personalTop3[0].percent }}% {{ uiLabels.matchLabel }}
+        </p>
       </div>
 
-       <div v-if="topProgramInfo" class="program-info">
-        <p>{{ topProgramInfo.description }}</p>
-        <a :href="topProgramInfo.url" target="_blank" rel="noopener noreferrer">Läs mer här</a>
+      <div v-if="topProgramInfo" class="program-info">
+        <p>
+          {{ uiLabels.programDescriptions?.[personalTop3[0].code] || topProgramInfo.description }}
+        </p>
+        <a :href="topProgramInfo.url" target="_blank" rel="noopener noreferrer"> {{ uiLabels.readMore }}</a>
       </div>
 
       <div class="runners-up">
         <div v-if="personalTop3[1]" class="runner-card">
-          <strong>#2 {{ personalTop3[1].name }}</strong>
+          <strong>
+            #2 {{ uiLabels.programNames?.[personalTop3[1].name] || personalTop3[1].name }}
+          </strong>
           <span>{{ personalTop3[1].percent }}%</span>
         </div>
         <div v-if="personalTop3[2]" class="runner-card">
-          <strong>#3 {{ personalTop3[2].name }}</strong>
+          <strong>
+            #3 {{ uiLabels.programNames?.[personalTop3[2].name] || personalTop3[2].name }}
+          </strong>
           <span>{{ personalTop3[2].percent }}%</span>
         </div>
       </div>
     </section>
 
-    <h2>Live-fördelning i rummet</h2>
+    <h2>{{ uiLabels.roomDistribution }}</h2>
 
     <p>
-      {{ liveBoard.activeParticipants }} deltagare • {{ liveBoard.totalSwipes }} svar totalt
+      {{ liveBoard.activeParticipants }} {{ uiLabels.participantsLabel }}
+      • {{ liveBoard.totalSwipes }} {{ uiLabels.totalAnswersLabel }}
     </p>
 
-    <BarsComponent v-bind:labels="liveBoard.chartLabels" v-bind:data="liveBoard.chartData" />
+    <BarsComponent :ui-labels="uiLabels" v-bind:labels="liveBoard.chartLabels" v-bind:data="liveBoard.chartData" />
   </div>
 </template>
 
@@ -66,10 +82,22 @@ export default {
       return programInfo[this.personalTop3[0]?.code] || null;
     }
   },
+  methods: {
+    switchLanguage() {
+      if (this.lang === "en") {
+        this.lang = "sv";
+      } else {
+        this.lang = "en";
+      }
+
+      localStorage.setItem("lang", this.lang);
+      socket.emit("getUILabels", this.lang);
+    }
+  },
 
   created: function () {
     this.pollId = this.$route.params.id
-    const participantId =  getParticipantId();
+    const participantId = getParticipantId();
 
     this._onUiLabels = labels => { this.uiLabels = labels; };
     this._onLiveStandings = board => { if (board) this.liveBoard = board; };
@@ -95,6 +123,21 @@ export default {
 
 
 <style scoped>
+.language-controls {
+  max-width: 36rem;
+  margin: 0 auto 1rem;
+}
+
+.language-button {
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--theme-bg-color);
+  border-radius: 0.5rem;
+  background-color: white;
+  color: var(--theme-bg-color);
+  font: inherit;
+  cursor: pointer;
+}
+
 .result-page {
   width: 95%;
   margin: 0 auto;
@@ -182,6 +225,4 @@ p {
 .program-info a {
   font-weight: 700;
 }
-
-
 </style>

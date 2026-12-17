@@ -5,7 +5,7 @@
         <span> {{ data?.[item] || 0 }} </span>
       </div>
       <div class="label" lang="sv">
-        {{ item }}
+        {{ uiLabels.programNames?.[item] || item }}
       </div>
     </div>
   </div>
@@ -15,6 +15,10 @@
 export default {
   name: 'BarsComponent',
   props: {
+    uiLabels: {
+      type: Object,
+      default: () => ({})
+    },
     labels: Array,
     data: Object
   },
@@ -74,7 +78,7 @@ export default {
   overflow-y: auto;
   overflow-wrap: normal;
   word-break: normal;
-  hyphens: auto;
+  hyphens: none;
   font-size: 0.875rem;
   line-height: 1.4;
 }

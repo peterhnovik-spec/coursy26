@@ -2,13 +2,13 @@
   <div class="deck">
     <!-- Nästa kort, synligt bakom det främre -->
     <section v-if="nextQuestion" class="question-card behind" aria-hidden="true">
-      <p>{{ nextQuestion.q }}</p>
+      <p>{{ uiLabels[nextQuestion.id] || nextQuestion.q }}</p>
     </section>
 
     <!-- Nuvarande kort, det enda som rör sig -->
     <SwipeCard ref="card" class="front" @swiped="onSwiped">
       <section class="question-card">
-        <p>{{ question.q }}</p>
+        <p>{{ uiLabels[question.id] || question.q }}</p>
       </section>
     </SwipeCard>
   </div>
@@ -16,21 +16,21 @@
   <section class="options">
     <button type="button" @click="$refs.card.fly('nej')">
       <span class="symbol">×</span>
-      Nej
+      {{ uiLabels.answerNo }}         <!-- Nej -->
     </button>
 
     <button type="button" @click="$refs.card.fly('vet_ej')">
       <span class="symbol">
         <span class="icon">→</span>
       </span>
-      Osäker
+      	{{ uiLabels.answerUnsure }}         <!-- vet ej -->
     </button>
 
     <button type="button" @click="$refs.card.fly('ja')">
       <span class="symbol yes">
         <span class="icon">♥</span>
       </span>
-      Ja
+      {{ uiLabels.answerYes }}         <!-- ja -->
     </button>
   </section>
 </template>
@@ -54,6 +54,10 @@ export default {
     SwipeCard
   },
   props: {
+    uiLabels: {
+      type: Object,
+      required: true
+    },
     question: {
       type: Object,
       required: true
@@ -79,7 +83,7 @@ export default {
 }
 
 /* Båda korten hamnar i samma ruta */
-.deck > * {
+.deck>* {
   grid-area: 1 / 1;
 }
 
