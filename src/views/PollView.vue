@@ -152,39 +152,19 @@ main {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 2rem 1.5rem;
+  padding: 1rem 1.5rem;
   text-align: center;
 }
 
 h1 {
-  margin: 0 0 2rem;
-  font-size: 3rem;
+  margin: 0 0 1rem;
+  font-size: 2rem;
 }
 
 .question-area {
   width: 100%;
   max-width: 48rem;
   font-size: 1.5rem;
-}
-
-/* :deep() når in i QuestionComponent trots scoped */
-.question-area :deep(button) {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  min-width: 9rem;
-  min-height: 6rem;
-  margin: 0.5rem;
-  padding: 1rem 2rem;
-  font-size: 1.5rem;
-  cursor: pointer;
-}
-
-.question-area :deep(button svg),
-.question-area :deep(button img) {
-  width: 3rem;
-  height: 3rem;
 }
 
 @media (max-width: 50rem) {

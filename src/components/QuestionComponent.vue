@@ -16,21 +16,21 @@
   <section class="options">
     <button type="button" @click="$refs.card.fly('nej')">
       <span class="symbol">×</span>
-      {{ uiLabels.answerNo }}         <!-- Nej -->
+      {{ uiLabels.answerNo }} <!-- Nej -->
     </button>
 
     <button type="button" @click="$refs.card.fly('vet_ej')">
       <span class="symbol">
         <span class="icon">→</span>
       </span>
-      	{{ uiLabels.answerUnsure }}         <!-- vet ej -->
+      {{ uiLabels.answerUnsure }} <!-- vet ej -->
     </button>
 
     <button type="button" @click="$refs.card.fly('ja')">
       <span class="symbol yes">
         <span class="icon">♥</span>
       </span>
-      {{ uiLabels.answerYes }}         <!-- ja -->
+      {{ uiLabels.answerYes }} <!-- ja -->
     </button>
   </section>
 </template>
@@ -80,11 +80,18 @@ export default {
 <style scoped>
 .deck {
   display: grid;
+  grid-template-rows: minmax(0, 1fr);
+  width: min(100%, 40dvh);
+  max-width: 24rem;
+  aspect-ratio: 4 / 5;
+  margin: 0 auto;
 }
 
 /* Båda korten hamnar i samma ruta */
 .deck>* {
   grid-area: 1 / 1;
+  min-width: 0;
+  min-height: 0;
 }
 
 .front {
@@ -101,17 +108,22 @@ export default {
   border-radius: 1rem;
   padding: 2rem;
   box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+  overflow: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
 }
 
 /* Gör att nästa kort skymtar under det främre */
 .behind {
-  transform: translateY(0.75rem) scale(0.96);
+  transform: translateY(0.75rem);
 }
 
 p {
-  margin: 0 0 2rem;
+  margin: 0;
   font-family: 'Playfair Display', Georgia, serif;
-  font-size: 2rem;
+  font-size: 1.5rem;
   line-height: 1.25;
 }
 
@@ -120,7 +132,7 @@ p {
   justify-content: center;
   align-items: flex-start;
   gap: 1.5rem;
-  margin-top: 2rem;
+  margin-top: 1rem;
 }
 
 button {
