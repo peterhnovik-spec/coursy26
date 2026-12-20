@@ -8,36 +8,45 @@
     <h1>{{ uiLabels.resultsTitle }}</h1> <!-- Resultat -->
 
     <section v-if="personalTop3.length > 0" class="personal-result">
-      <div class="top-card">
-        <span class="badge">{{ uiLabels.bestMatch }}</span> <!--  Din #1 matchning -->
-        <h2>
-          {{ uiLabels.programNames?.[personalTop3[0].name] || personalTop3[0].name }}
-        </h2>
-        <p class="match-percent">
-          {{ personalTop3[0].percent }}% {{ uiLabels.matchLabel }}
-        </p>
-      </div>
+      <div v-for="(program, index) in personalTop3.slice(0, 3)" :key="program.code" class="program-choice">
+        <button type="button" :class="index === 0 ? 'top-card' : 'runner-card'" :aria-expanded="selectedIndex === index"
+          @click="selectProgram(index)">
+          <template v-if="index === 0">
+            <span class="badge">{{ uiLabels.bestMatch }}</span>
 
-      <div v-if="topProgramInfo" class="program-info">
-        <p>
-          {{ uiLabels.programDescriptions?.[personalTop3[0].code] || topProgramInfo.description }}
-        </p>
-        <a :href="topProgramInfo.url" target="_blank" rel="noopener noreferrer"> {{ uiLabels.readMore }}</a>
-      </div>
+            <span class="program-name">
+              {{ uiLabels.programNames?.[program.name] || program.name }}
+            </span>
 
-      <div class="runners-up">
-        <div v-if="personalTop3[1]" class="runner-card">
-          <strong>
-            #2 {{ uiLabels.programNames?.[personalTop3[1].name] || personalTop3[1].name }}
-          </strong>
-          <span>{{ personalTop3[1].percent }}%</span>
-        </div>
-        <div v-if="personalTop3[2]" class="runner-card">
-          <strong>
-            #3 {{ uiLabels.programNames?.[personalTop3[2].name] || personalTop3[2].name }}
-          </strong>
-          <span>{{ personalTop3[2].percent }}%</span>
-        </div>
+            <span class="match-percent">
+              {{ program.percent }}% {{ uiLabels.matchLabel }}
+            </span>
+          </template>
+
+          <template v-else>
+            <strong>
+              #{{ index + 1 }}
+              {{ uiLabels.programNames?.[program.name] || program.name }}
+            </strong>
+            <span>{{ program.percent }}%</span>
+          </template>
+        </button>
+
+        <Transition name="slide">
+          <div v-if="selectedIndex === index" class="info-panel">
+            <div class="info-content">
+              <div class="program-info">
+                <p>
+                  {{ uiLabels.programDescriptions?.[program.code] || programInfo[program.code]?.description }}
+                </p>
+
+                <a :href="programInfo[program.code]?.url" target="_blank" rel="noopener noreferrer">
+                  {{ uiLabels.readMore }}
+                </a>
+              </div>
+            </div>
+          </div>
+        </Transition>
       </div>
     </section>
 
@@ -69,6 +78,8 @@ export default {
       uiLabels: {},
       pollId: "",
       personalTop3: [],
+      selectedIndex: 0,
+      programInfo: programInfo,
       liveBoard: {
         activeParticipants: 0,
         totalSwipes: 0,
@@ -78,11 +89,17 @@ export default {
     }
   },
   computed: {
+    selectedProgram() {
+      return this.personalTop3[this.selectedIndex];
+    },
     topProgramInfo() {
-      return programInfo[this.personalTop3[0]?.code] || null;
+      return programInfo[this.selectedProgram?.code] || null;
     }
   },
   methods: {
+    selectProgram(index) {
+      this.selectedIndex = index;
+    },
     switchLanguage() {
       if (this.lang === "en") {
         this.lang = "sv";
@@ -123,6 +140,42 @@ export default {
 
 
 <style scoped>
+button.top-card,
+button.runner-card {
+  width: 100%;
+  font: inherit;
+  cursor: pointer;
+}
+
+button.top-card {
+  display: block;
+  border: none;
+}
+
+button.runner-card {
+  color: var(--foreground-color);
+  text-align: left;
+}
+
+.program-name {
+  display: block;
+  margin: 0.5rem 0;
+  font-size: 1.75rem;
+  font-weight: 700;
+}
+
+.program-info {
+  margin-top: 1rem;
+}
+
+.program-info h3 {
+  margin: 0 0 0.75rem;
+}
+
+.runner-card[aria-expanded="true"] {
+  border-color: var(--theme-bg-color);
+}
+
 .language-controls {
   max-width: 36rem;
   margin: 0 auto 1rem;
@@ -223,6 +276,63 @@ p {
 }
 
 .program-info a {
-  font-weight: 700;
+  display: inline-block;
+  padding: 0.75rem 1.25rem;
+  border-radius: 0.5rem;
+  background-color: var(--theme-bg-color);
+  color: var(--theme-fg-color);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.program-info a:hover {
+  box-shadow: 0 0.25rem 0.75rem rgba(0, 0, 0, 0.15);
+}
+
+.program-choice {
+  margin-bottom: 0.75rem;
+  border: 1px solid #d8d8d8;
+  border-radius: 0.75rem;
+  background-color: white;
+}
+
+.program-choice .top-card {
+  margin-bottom: 0;
+}
+
+.info-panel {
+  display: grid;
+  grid-template-rows: 1fr;
+}
+
+.info-content {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.slide-enter-active,
+.slide-leave-active {
+  transition: grid-template-rows 0.3s ease;
+}
+
+.slide-enter-from,
+.slide-leave-to {
+  grid-template-rows: 0fr;
+}
+
+.program-choice>button {
+  margin: 0;
+  border: none;
+  border-radius: 0.75rem;
+}
+
+.program-choice>button[aria-expanded="true"] {
+  border-radius: 0.75rem 0.75rem 0 0;
+}
+
+.program-choice .program-info {
+  margin: 0;
+  border: none;
+  border-radius: 0 0 0.75rem 0.75rem;
 }
 </style>
