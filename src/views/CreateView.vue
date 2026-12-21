@@ -212,7 +212,7 @@ main a {
 }
 
 .participant-list {
-  display: list;
+  display: flex;
   flex-wrap: wrap;
   gap: 0.5rem;
   list-style: none;
