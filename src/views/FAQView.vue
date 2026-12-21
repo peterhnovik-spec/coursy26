@@ -1,74 +1,132 @@
 <template>
-  <main class="info-page">
-    <router-link to="/">← Till startsidan</router-link>
+  <div class="info-layout">
+    <header class="topbar">
+      <div>
+        <p class="brand-name">UPPSALA UNIVERSITET</p>
+        <p class="brand-sub">INGENJÖRSVETENSKAP</p>
+      </div>
 
-    <h1>Vanliga frågor</h1>
+      <router-link class="back-button" to="/">← Till startsidan</router-link>
+    </header>
 
-    <details>
-      <summary>Hur deltar jag?</summary>
-      <p>
-        Öppna adressen som ambassadören delar, ange quizets ID
-        och skriv ditt namn i lobbyn. Vänta sedan på att quizet startar.
-      </p>
-    </details>
+    <main class="info-page">
+      <h1>Vanliga frågor</h1>
 
-    <details>
-      <summary>Hur svarar jag på frågorna?</summary>
-      <p>
-        Använd svarsknapparna eller swipa kortet.
-        Svara utifrån vad du tycker verkar intressant.
-      </p>
-    </details>
+      <details>
+        <summary>Hur deltar jag?</summary>
+        <p>
+          Öppna adressen som ambassadören delar, ange quizets ID
+          och skriv ditt namn i lobbyn. Vänta sedan på att quizet startar.
+        </p>
+      </details>
 
-    <details>
-      <summary>Behöver jag kunna något om ämnena?</summary>
-      <p>
-        Du behöver inga förkunskaper. Välj Osäker om du inte vet
-        vad du tycker om ett ämne.
-      </p>
-    </details>
+      <details>
+        <summary>Hur svarar jag på frågorna?</summary>
+        <p>
+          Använd svarsknapparna eller swipa kortet.
+          Svara utifrån vad du tycker verkar intressant.
+        </p>
+      </details>
 
-    <details>
-      <summary>Hur räknas min matchning ut?</summary>
-      <p>
-        Varje svar ger poäng till olika program utifrån frågans
-        viktningar. Dina svar summeras till en intressematchning.
-      </p>
-    </details>
+      <details>
+        <summary>Behöver jag kunna något om ämnena?</summary>
+        <p>
+          Du behöver inga förkunskaper. Välj Osäker om du inte vet
+          vad du tycker om ett ämne.
+        </p>
+      </details>
 
-    <details>
-      <summary>Vad kan jag använda resultatet till?</summary>
-      <p>
-        Använd resultatet som en startpunkt för att utforska program
-        och ställa frågor till studentambassadören.
-      </p>
-    </details>
-  </main>
+      <details>
+        <summary>Hur räknas min matchning ut?</summary>
+        <p>
+          Varje svar ger poäng till olika program utifrån frågans
+          viktningar. Dina svar summeras till en intressematchning.
+        </p>
+      </details>
+
+      <details>
+        <summary>Vad kan jag använda resultatet till?</summary>
+        <p>
+          Använd resultatet som en startpunkt för att utforska program
+          och ställa frågor till studentambassadören.
+        </p>
+      </details>
+    </main>
+  </div>
 </template>
+
 <style scoped>
+.info-layout {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.topbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 2rem;
+  background-color: var(--theme-bg-color);
+  color: var(--theme-fg-color);
+}
+
+.topbar p {
+  margin: 0;
+}
+
+.brand-name {
+  font-family: 'Source Serif 4', Georgia, serif;
+  font-size: 1.5rem;
+}
+
+.brand-sub {
+  font-size: 0.75rem;
+}
+
+.back-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  padding: 0.5rem 1.25rem;
+  border: 2px solid var(--theme-fg-color);
+  border-radius: 0.5rem;
+  background-color: var(--theme-fg-color);
+  color: var(--theme-bg-color);
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.back-button:hover,
+.back-button:focus-visible {
+  background-color: transparent;
+  color: var(--theme-fg-color);
+}
+
 .info-page {
+  box-sizing: border-box;
+  flex: 1;
+  width: 100%;
   max-width: 48rem;
   margin: 0 auto;
-  padding: 2rem 1.5rem;
+  padding: 2rem 1.5rem 3rem;
   line-height: 1.6;
 }
 
-a {
-  color: var(--theme-bg-color);
-}
-
 h1 {
-  margin: 2rem 0;
-  font-size: 2.5rem;
-}
-
-h2 {
-  margin-top: 2rem;
+  margin: 1rem 0 2rem;
+  font-size: 3rem;
+  text-align: center;
 }
 
 details {
-  padding: 1rem 0;
+  padding: 1.25rem 0;
   border-bottom: 1px solid #d8d8d8;
+  font-size: 1.125rem;
 }
 
 summary {
@@ -76,7 +134,17 @@ summary {
   cursor: pointer;
 }
 
-p {
+details p {
   margin-top: 1rem;
+}
+
+@media (max-width: 50rem) {
+  .topbar {
+    padding: 1rem 1.5rem;
+  }
+
+  h1 {
+    font-size: 2.5rem;
+  }
 }
 </style>
