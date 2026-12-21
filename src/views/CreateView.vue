@@ -1,17 +1,21 @@
 <template>
   <div class="create-layout">
-    <aside>
-      <p class="brand-name"> {{ uiLabels.brandName }}</p> <!-- UPPSALA UNIVERSITET -->
-      <p> {{ uiLabels.brandSubject }}</p> <!-- INGENJÖRSVETENSKAP -->
+    <header class="topbar">
+      <div>
+        <p class="brand-name"> {{ uiLabels.brandName }}</p> <!-- UPPSALA UNIVERSITET -->
+        <p class="brand-sub"> {{ uiLabels.brandSubject }}</p> <!-- INGENJÖRSVETENSKAP -->
+      </div>
 
-      <router-link to="/">
-        ← {{ uiLabels.backHome }} <!-- Till startsidan -->
-      </router-link>
+      <div class="topbar-actions">
+        <button type="button" class="language-button" @click="switchLanguage">
+          {{ uiLabels.changeLanguage }} <!-- byt språk -->
+        </button>
 
-      <button type="button" class="language-button" @click="switchLanguage">
-        {{ uiLabels.changeLanguage }} <!-- byt språk -->
-      </button>
-    </aside>
+        <router-link class="back-button" to="/">
+          ← {{ uiLabels.backHome }} <!-- Till startsidan -->
+        </router-link>
+      </div>
+    </header>
 
     <main>
       <h1>{{ uiLabels.createTitle }}</h1> <!-- Skapa omröstning -->
@@ -114,25 +118,25 @@ export default {
 </script>
 
 <style scoped>
-.language-button {
-  margin-top: 1.5rem;
-  padding: 0.75rem 1rem;
-  border: 1px solid white;
-  border-radius: 0.5rem;
-  background-color: transparent;
-  color: white;
-}
-
 .create-layout {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
+  display: flex;
+  flex-direction: column;
   min-height: 100vh;
 }
 
-aside {
-  padding: 3rem;
+.topbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 2rem;
   background-color: var(--theme-bg-color);
   color: var(--theme-fg-color);
+}
+
+.topbar p {
+  margin: 0;
 }
 
 .brand-name {
@@ -140,20 +144,68 @@ aside {
   font-size: 1.5rem;
 }
 
-aside a {
-  display: block;
-  margin-top: 2rem;
-  color: inherit;
+.brand-sub {
+  font-size: 0.75rem;
+}
+
+.topbar-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.language-button,
+.back-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  padding: 0.5rem 1.25rem;
+  border: 2px solid var(--theme-fg-color);
+  border-radius: 0.5rem;
+  font-size: 1rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+/* Tillbaka-knappen: ifylld */
+.back-button {
+  background-color: var(--theme-fg-color);
+  color: var(--theme-bg-color);
+}
+
+.back-button:hover,
+.back-button:focus-visible {
+  background-color: transparent;
+  color: var(--theme-fg-color);
+}
+
+/* Språkknappen: kontur */
+.language-button {
+  background-color: transparent;
+  color: var(--theme-fg-color);
+}
+
+.language-button:hover,
+.language-button:focus-visible {
+  background-color: var(--theme-fg-color);
+  color: var(--theme-bg-color);
 }
 
 main {
+  flex: 1;
+  box-sizing: border-box;
   width: 100%;
   max-width: 40rem;
   margin: 0 auto;
-  padding: 3rem;
+  padding: 2rem 1.5rem 3rem;
+  text-align: center;
 }
 
 h1 {
+  margin: 1rem 0 0;
   font-size: 3rem;
 }
 
@@ -167,41 +219,32 @@ section {
   display: grid;
   gap: 1rem;
   margin-top: 3rem;
+  font-size: 1.125rem;
 }
 
 input {
+  box-sizing: border-box;
   display: block;
   width: 100%;
   margin-top: 0.5rem;
-  padding: 1rem;
+  padding: 1.25rem;
   border: 1px solid #d8d8d8;
   border-radius: 0.5rem;
   background-color: white;
   color: var(--foreground-color);
+  font-size: 1.25rem;
+  text-align: center;
 }
 
-button {
+main button {
+  min-height: 4rem;
   border: 1px solid var(--theme-bg-color);
+  font-size: 1.25rem;
   cursor: pointer;
 }
 
 main a {
   color: var(--theme-bg-color);
-}
-
-@media (max-width: 50rem) {
-  .create-layout {
-    grid-template-columns: 1fr;
-  }
-
-  aside,
-  main {
-    padding: 1.5rem;
-  }
-
-  h1 {
-    font-size: 2.5rem;
-  }
 }
 
 .participants-box {
@@ -212,8 +255,9 @@ main a {
 }
 
 .participant-list {
-  display: list;
+  display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   gap: 0.5rem;
   list-style: none;
   padding: 0;
@@ -228,4 +272,13 @@ main a {
   font-size: 0.95rem;
 }
 
+@media (max-width: 50rem) {
+  .topbar {
+    padding: 1rem 1.5rem;
+  }
+
+  h1 {
+    font-size: 2.5rem;
+  }
+}
 </style>
