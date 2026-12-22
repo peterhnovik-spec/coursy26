@@ -80,5 +80,6 @@
 		"STS": "You study engineering alongside social sciences and humanities to understand how technology and society influence each other, often through group projects.",
 		"TF": "You gain in-depth knowledge of mathematics, physics and engineering, opening up a wide range of career paths.",
 		"TFM": "You learn about the structure of materials and how to develop and manufacture them, for applications such as aircraft, electronics and implants."
-	}
+	},
+	"pollIdRequired": "You must enter an ID to join."
 }

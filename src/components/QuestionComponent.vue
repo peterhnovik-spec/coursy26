@@ -21,7 +21,7 @@
 
     <button type="button" @click="$refs.card.fly('vet_ej')">
       <span class="symbol">
-        <span class="icon">→</span>
+        <span class="icon">?</span>
       </span>
       {{ uiLabels.answerUnsure }} <!-- vet ej -->
     </button>

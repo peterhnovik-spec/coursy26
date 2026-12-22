@@ -1,6 +1,9 @@
 <template>
   <div class="result-page">
     <div class="language-controls">
+      <router-link to="/" class="home-link">
+         ← {{ uiLabels.backHome || 'Tillbaka till startsidan' }}
+      </router-link>
       <button type="button" class="language-button" @click="switchLanguage">
         {{ uiLabels.changeLanguage }}
       </button>
@@ -49,7 +52,26 @@
         </Transition>
       </div>
     </section>
-
+    <section v-if="peerMatches.length > 0" class="peer-matches">
+      <h2>
+        {{ lang == 'sv' ? 'Vem i rummet matchar du bäst med? (Topp 5)' : 'Your top matches in the room (Top 5)' }}
+      </h2>
+      <div class="runners-up">
+        <div v-for="(peer, index) in peerMatches" :key="peer.id" class="runner-card">
+          <div>
+            <strong>
+              #{{ index + 1 }} {{ peer.name }}
+            </strong>
+            <span v-if="peer.topProgram" class="peer-program">
+              - {{ uiLabels.programNames?.[peer.topProgram] || peer.topProgram }}
+            </span>
+          </div>
+          <span class="peer-percent">
+            {{ peer.percent }}%
+          </span>
+        </div>
+      </div>
+    </section>
     <h2>{{ uiLabels.roomDistribution }}</h2>
 
     <p>
@@ -78,6 +100,7 @@ export default {
       uiLabels: {},
       pollId: "",
       personalTop3: [],
+      peerMatches: [],
       selectedIndex: 0,
       programInfo: programInfo,
       liveBoard: {
@@ -117,23 +140,32 @@ export default {
     const participantId = getParticipantId();
 
     this._onUiLabels = labels => { this.uiLabels = labels; };
-    this._onLiveStandings = board => { if (board) this.liveBoard = board; };
+    this._onLiveStandings = board => { 
+      if (board) this.liveBoard = board; 
+      if (participantId) {
+        socket.emit('getPeerMatches', { pollId: this.pollId, participantId });
+      }
+    };
     this._onPersonalResult = top3 => { this.personalTop3 = top3 || []; };
+    this._onPeerMacthes = matches => { this.peerMatches = matches || []; };
 
     socket.on("uiLabels", this._onUiLabels);
     socket.on("liveStandingsUpdate", this._onLiveStandings);
     socket.on("personalResult", this._onPersonalResult);
+    socket.on("peerMatches", this._onPeerMacthes);
 
     socket.emit("getUILabels", this.lang);
     socket.emit("joinPoll", this.pollId);
     if (participantId) {
       socket.emit("getPersonalResult", { pollId: this.pollId, participantId });
+      socket.emit("getPeerMatches", {pollId: this.pollId, participantId});
     }
   },
   beforeUnmount: function () {
     socket.off("uiLabels", this._onUiLabels);
     socket.off("liveStandingsUpdate", this._onLiveStandings);
     socket.off("personalResult", this._onPersonalResult);
+    socket.off("peerMatches", this._onPeerMacthes);
   }
 }
 </script>
@@ -334,5 +366,33 @@ p {
   margin: 0;
   border: none;
   border-radius: 0 0 0.75rem 0.75rem;
+}
+
+.language-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.home-link {
+  color: var(--theme-bg-color);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.peer-matches {
+  max-width: 36rem;
+  margin: 0 auto 2.5rem;
+}
+
+.peer-program {
+  color: #656565;
+  font-size: 0.9rem;
+}
+
+.peer-percent {
+  font-weight: 700;
+  color: var(--theme-bg-color);
 }
 </style>

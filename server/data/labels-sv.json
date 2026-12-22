@@ -41,5 +41,6 @@
 	"readMore": "Läs mer här",
 	"roomDistribution": "Live-fördelning i rummet",
 	"participantsLabel": "deltagare",
-	"totalAnswersLabel": "svar totalt"
+	"totalAnswersLabel": "svar totalt",
+	"pollIdRequired": "Du måste ange ett ID för att delta."
 }

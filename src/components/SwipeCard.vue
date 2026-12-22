@@ -9,6 +9,9 @@
     @pointercancel="end"
   >
     <slot />
+     <span class="stamp like" :style="{ opacity: likeOpacity }">♥</span>
+    <span class="stamp nope" :style="{ opacity: nopeOpacity }">×</span>
+    <span class="stamp unsure" :style="{ opacity: unsureOpacity }">?</span>
   </div>
 </template>
 
@@ -36,9 +39,23 @@ export default {
       const horizontal = Math.abs(this.dx) > Math.abs(this.dy);
       if (horizontal && this.dx > THRESHOLD) return "ja";
       if (horizontal && this.dx < -THRESHOLD) return "nej";
-      if (!horizontal && this.dy < -THRESHOLD) return "vet_ej";
+      if (!horizontal && this.dy > THRESHOLD) return "vet_ej";
       return null;
     },
+
+    likeOpacity() {
+  if (Math.abs(this.dx) < Math.abs(this.dy)) return 0;     
+  return Math.min(1, Math.max(0, this.dx / THRESHOLD));    
+},
+nopeOpacity() {
+  if (Math.abs(this.dx) < Math.abs(this.dy)) return 0;
+  return Math.min(1, Math.max(0, -this.dx / THRESHOLD));   
+},
+unsureOpacity() {
+  if (Math.abs(this.dx) > Math.abs(this.dy)) return 0;     
+  return Math.min(1, Math.max(0, this.dy / THRESHOLD));    
+},
+
 
     cardStyle() {
       const rotate = Math.max(-18, Math.min(18, this.dx * 0.08));
@@ -102,7 +119,7 @@ export default {
       } else if (dir === "nej") {
         this.dx = -FLY_DISTANCE;
       } else if (dir === "vet_ej") {
-        this.dy = -FLY_DISTANCE;
+        this.dy = FLY_DISTANCE;
       }
 
       this._flyTimer = setTimeout(() => {
@@ -118,7 +135,7 @@ export default {
       const keys = {
         ArrowRight: "ja",
         ArrowLeft: "nej",
-        ArrowUp: "vet_ej"
+        ArrowDown: "vet_ej"
       };
 
       const dir = keys[e.key];
@@ -132,6 +149,7 @@ export default {
 
 <style scoped>
 .card {
+  position: relative;
   touch-action: none;
   user-select: none;
   will-change: transform, opacity;
@@ -146,5 +164,27 @@ export default {
 .card.is-flying {
   pointer-events: none;
   transition: transform 0.22s ease-out, opacity 0.22s ease-out;
+}
+.stamp {
+  position: absolute;
+  top: 1.5rem;
+  font-size: 3rem;
+  pointer-events: none;
+}
+
+.like {
+  left: 1.5rem;
+  color: var(--theme-bg-color);
+}
+
+.nope {
+  right: 1.5rem;
+  color: #656565;
+}
+
+.unsure {
+  left: 50%;
+  transform: translateX(-50%);
+  color: #656565;
 }
 </style>

@@ -2,13 +2,8 @@
   <div class="start-layout">
     <header class="topbar">
       <div class="brand-header">
-        <button
-          class="menu-toggle"
-          type="button"
-          :aria-expanded="!hideNav"
-          :aria-label="uiLabels.menu"
-          @click="toggleNav"
-        >
+        <button class="menu-toggle" type="button" :aria-expanded="!hideNav" :aria-label="uiLabels.menu"
+          @click="toggleNav">
           {{ hideNav ? '☰' : '✕' }}
         </button>
 
@@ -45,19 +40,16 @@
         <div class="join-poll">
           <label for="poll-id">{{ uiLabels.pollIdLabel }}</label>
 
-          <input
-            id="poll-id"
-            v-model="newPollId"
-            type="text"
-          >
+          <input id="poll-id" v-model="newPollId" type="text" @input="showIdError = false">
 
-          <router-link
-              class="button join-button"
-              :to="'/lobby/' + newPollId"
-          >
+          <p v-if="showIdError" class="error-message" role="alert">
+            {{ uiLabels.pollIdRequired }}
+          </p>
+
+          <button type="button" class="button join-button" @click="joinPoll">
             {{ uiLabels.participatePoll }}
             <span aria-hidden="true">→</span>
-          </router-link>
+          </button>
         </div>
 
         <p class="brand-message">
@@ -67,6 +59,7 @@
     </main>
   </div>
 </template>
+
 
 <script>
 import ResponsiveNav from '@/components/ResponsiveNav.vue';
@@ -81,32 +74,43 @@ export default {
     return {
       uiLabels: {},
       newPollId: "",
-      lang: localStorage.getItem( "lang") || "en",
+      showIdError: false,
+      lang: localStorage.getItem("lang") || "en",
       hideNav: true
     }
   },
   created: function () {
     this._onUiLabels = labels => { this.uiLabels = labels; };
-    socket.on( "uiLabels", this._onUiLabels);
+    socket.on("uiLabels", this._onUiLabels);
     socket.emit("getUILabels", this.lang);
   },
   beforeUnmount: function () {
-    socket.off( "uiLabels", this._onUiLabels );
+    socket.off("uiLabels", this._onUiLabels);
   },
 
   methods: {
-    switchLanguage: function() {
+    joinPoll() {
+      const id = this.newPollId.trim();
+
+      if (id === "") {
+        this.showIdError = true;
+        return;
+      }
+
+      this.$router.push("/lobby/" + encodeURIComponent(id));
+    },
+    switchLanguage: function () {
       if (this.lang === "en") {
         this.lang = "sv"
       }
       else {
         this.lang = "en"
       }
-      localStorage.setItem( "lang", this.lang );
-      socket.emit( "getUILabels", this.lang );
+      localStorage.setItem("lang", this.lang);
+      socket.emit("getUILabels", this.lang);
     },
     toggleNav: function () {
-      this.hideNav = ! this.hideNav;
+      this.hideNav = !this.hideNav;
     }
   }
 }
@@ -114,6 +118,17 @@ export default {
 
 
 <style scoped>
+.error-message {
+  color: var(--theme-bg-color);
+  font-size: 1rem;
+}
+
+button.join-button {
+  border: none;
+  font-family: inherit;
+  cursor: pointer;
+}
+
 .start-layout {
   display: flex;
   flex-direction: column;
@@ -227,6 +242,7 @@ h1 {
 
 /* Länkarna på en rad på större skärmar */
 @media (min-width: 50.0625rem) {
+
   .topbar-nav,
   .topbar-nav :deep(ul) {
     display: flex;
