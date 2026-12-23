@@ -1,40 +1,64 @@
 <template>
   <div class="info-layout">
-    <header class="topbar">
-      <div>
-        <p class="brand-name">UPPSALA UNIVERSITET</p>
-        <p class="brand-sub">INGENJÖRSVETENSKAP</p>
-      </div>
-
-      <router-link class="back-button" to="/">← Till startsidan</router-link>
-    </header>
+    <SiteHeader :ui-labels="uiLabels" @change-language="switchLanguage" />
 
     <main class="info-page">
-      <h1>Om oss</h1>
+      <h1>{{ uiLabels.about }}</h1>
 
-      <p>
-        Vi är fem studenter som utvecklar den här applikationen
-        som ett grupparbete inom gränssnittsprogrammering.
-      </p>
+      <p>{{ uiLabels.aboutIntro }}</p>
 
-      <h2>Vår idé</h2>
+      <h2>{{ uiLabels.aboutIdeaTitle }}</h2>
+      <p>{{ uiLabels.aboutIdea }}</p>
 
-      <p>
-        Vi vill hjälpa gymnasieelever att upptäcka civilingenjörsprogram
-        vid Uppsala universitet genom ett gemensamt intressequiz.
-      </p>
-
-      <h2>Så används appen</h2>
-
-      <p>
-        En studentambassadör startar quizet och deltagarna svarar
-        från sina egna datorer eller mobiler. Klassens resultat
-        uppdateras under tiden och blir ett underlag för samtal
-        om utbildningarna.
-      </p>
+      <h2>{{ uiLabels.aboutUsageTitle }}</h2>
+      <p>{{ uiLabels.aboutUsage }}</p>
     </main>
   </div>
 </template>
+
+<script>
+import SiteHeader from '@/components/SiteHeader.vue';
+import socket from '@/socket';
+
+export default {
+  components: {
+    SiteHeader
+  },
+  data() {
+    return {
+      lang: localStorage.getItem("lang") || "en",
+      uiLabels: {}
+    };
+  },
+
+  created() {
+    this.onUiLabels = labels => {
+      this.uiLabels = labels;
+    };
+
+    socket.on("uiLabels", this.onUiLabels);
+    socket.emit("getUILabels", this.lang);
+  },
+
+  beforeUnmount() {
+    socket.off("uiLabels", this.onUiLabels);
+  },
+
+  methods: {
+    switchLanguage() {
+      if (this.lang === "en") {
+        this.lang = "sv";
+      } else {
+        this.lang = "en";
+      }
+
+      localStorage.setItem("lang", this.lang);
+      socket.emit("getUILabels", this.lang);
+    }
+  }
+};
+</script>
+
 
 <style scoped>
 .info-layout {
@@ -125,5 +149,17 @@ p {
   h1 {
     font-size: 2.5rem;
   }
+}
+
+.header-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+}
+
+button.back-button {
+  font: inherit;
+  font-weight: 600;
 }
 </style>

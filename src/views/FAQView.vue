@@ -1,59 +1,81 @@
 <template>
   <div class="info-layout">
-    <header class="topbar">
-      <div>
-        <p class="brand-name">UPPSALA UNIVERSITET</p>
-        <p class="brand-sub">INGENJÖRSVETENSKAP</p>
-      </div>
-
-      <router-link class="back-button" to="/">← Till startsidan</router-link>
-    </header>
+    <SiteHeader :ui-labels="uiLabels" @change-language="switchLanguage" />
 
     <main class="info-page">
-      <h1>Vanliga frågor</h1>
+      <h1>{{ uiLabels.faqTitle }}</h1>
 
       <details>
-        <summary>Hur deltar jag?</summary>
-        <p>
-          Öppna adressen som ambassadören delar, ange quizets ID
-          och skriv ditt namn i lobbyn. Vänta sedan på att quizet startar.
-        </p>
+        <summary>{{ uiLabels.faqQ1 }}</summary>
+        <p>{{ uiLabels.faqA1 }}</p>
       </details>
 
       <details>
-        <summary>Hur svarar jag på frågorna?</summary>
-        <p>
-          Använd svarsknapparna eller swipa kortet.
-          Svara utifrån vad du tycker verkar intressant.
-        </p>
+        <summary>{{ uiLabels.faqQ2 }}</summary>
+        <p>{{ uiLabels.faqA2 }}</p>
       </details>
 
       <details>
-        <summary>Behöver jag kunna något om ämnena?</summary>
-        <p>
-          Du behöver inga förkunskaper. Välj Osäker om du inte vet
-          vad du tycker om ett ämne.
-        </p>
+        <summary>{{ uiLabels.faqQ3 }}</summary>
+        <p>{{ uiLabels.faqA3 }}</p>
       </details>
 
       <details>
-        <summary>Hur räknas min matchning ut?</summary>
-        <p>
-          Varje svar ger poäng till olika program utifrån frågans
-          viktningar. Dina svar summeras till en intressematchning.
-        </p>
+        <summary>{{ uiLabels.faqQ4 }}</summary>
+        <p>{{ uiLabels.faqA4 }}</p>
       </details>
 
       <details>
-        <summary>Vad kan jag använda resultatet till?</summary>
-        <p>
-          Använd resultatet som en startpunkt för att utforska program
-          och ställa frågor till studentambassadören.
-        </p>
+        <summary>{{ uiLabels.faqQ5 }}</summary>
+        <p>{{ uiLabels.faqA5 }}</p>
       </details>
     </main>
   </div>
 </template>
+
+
+<script>
+import SiteHeader from '@/components/SiteHeader.vue';
+import socket from '@/socket';
+
+export default {
+  components: {
+    SiteHeader
+  },
+  data() {
+    return {
+      lang: localStorage.getItem("lang") || "en",
+      uiLabels: {}
+    };
+  },
+
+  created() {
+    this.onUiLabels = labels => {
+      this.uiLabels = labels;
+    };
+
+    socket.on("uiLabels", this.onUiLabels);
+    socket.emit("getUILabels", this.lang);
+  },
+
+  beforeUnmount() {
+    socket.off("uiLabels", this.onUiLabels);
+  },
+
+  methods: {
+    switchLanguage() {
+      if (this.lang === "en") {
+        this.lang = "sv";
+      } else {
+        this.lang = "en";
+      }
+
+      localStorage.setItem("lang", this.lang);
+      socket.emit("getUILabels", this.lang);
+    }
+  }
+};
+</script>
 
 <style scoped>
 .info-layout {
@@ -146,5 +168,17 @@ details p {
   h1 {
     font-size: 2.5rem;
   }
+}
+
+.header-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+}
+
+button.back-button {
+  font: inherit;
+  font-weight: 600;
 }
 </style>

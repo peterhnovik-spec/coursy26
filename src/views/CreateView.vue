@@ -1,17 +1,6 @@
 <template>
   <div class="create-layout">
-    <aside>
-      <p class="brand-name"> {{ uiLabels.brandName }}</p> <!-- UPPSALA UNIVERSITET -->
-      <p> {{ uiLabels.brandSubject }}</p> <!-- INGENJÖRSVETENSKAP -->
-
-      <router-link to="/">
-        ← {{ uiLabels.backHome }} <!-- Till startsidan -->
-      </router-link>
-
-      <button type="button" class="language-button" @click="switchLanguage">
-        {{ uiLabels.changeLanguage }} <!-- byt språk -->
-      </button>
-    </aside>
+    <SiteHeader :ui-labels="uiLabels" @change-language="switchLanguage" />
 
     <main>
       <h1>{{ uiLabels.createTitle }}</h1> <!-- Skapa omröstning -->
@@ -53,10 +42,12 @@
 </template>
 
 <script>
+import SiteHeader from '@/components/SiteHeader.vue';
 import socket from '@/socket';
 
 export default {
   name: 'CreateView',
+  components: { SiteHeader },
   data: function () {
     return {
       lang: localStorage.getItem("lang") || "en",
@@ -114,6 +105,12 @@ export default {
 </script>
 
 <style scoped>
+.create-layout {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
 .language-button {
   margin-top: 1.5rem;
   padding: 0.75rem 1rem;
@@ -123,11 +120,6 @@ export default {
   color: white;
 }
 
-.create-layout {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  min-height: 100vh;
-}
 
 aside {
   padding: 3rem;
@@ -227,5 +219,4 @@ main a {
   color: var(--theme-fg-color);
   font-size: 0.95rem;
 }
-
 </style>

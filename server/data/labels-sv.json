@@ -42,5 +42,21 @@
 	"roomDistribution": "Live-fördelning i rummet",
 	"participantsLabel": "deltagare",
 	"totalAnswersLabel": "svar totalt",
-	"pollIdRequired": "Du måste ange ett ID för att delta."
+	"pollIdRequired": "Du måste ange ett ID för att delta.",
+	"aboutIntro": "Vi är fem studenter som utvecklar den här applikationen som ett grupparbete inom gränssnittsprogrammering.",
+	"aboutIdeaTitle": "Vår idé",
+	"aboutIdea": "Vi vill hjälpa gymnasieelever att upptäcka civilingenjörsprogram vid Uppsala universitet genom ett gemensamt intressequiz.",
+	"aboutUsageTitle": "Så används appen",
+	"aboutUsage": "En studentambassadör startar quizet och deltagarna svarar från sina egna datorer eller mobiler. Klassens resultat uppdateras under tiden och blir ett underlag för samtal om utbildningarna.",
+	"faqTitle": "Vanliga frågor",
+	"faqQ1": "Hur deltar jag?",
+	"faqA1": "Öppna adressen som ambassadören delar, ange quizets ID och skriv ditt namn i lobbyn. Vänta sedan på att quizet startar.",
+	"faqQ2": "Hur svarar jag på frågorna?",
+	"faqA2": "Använd svarsknapparna eller swipa kortet. Svara utifrån vad du tycker verkar intressant.",
+	"faqQ3": "Behöver jag kunna något om ämnena?",
+	"faqA3": "Du behöver inga förkunskaper. Välj ”Osäker” om du inte vet vad du tycker om ett ämne.",
+	"faqQ4": "Hur räknas min matchning ut?",
+	"faqA4": "Varje svar ger poäng till olika program utifrån frågans viktningar. Dina svar summeras till en intressematchning.",
+	"faqQ5": "Vad kan jag använda resultatet till?",
+	"faqA5": "Använd resultatet som en startpunkt för att utforska program och ställa frågor till studentambassadören."
 }

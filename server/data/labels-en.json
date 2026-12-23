@@ -81,5 +81,21 @@
 		"TF": "You gain in-depth knowledge of mathematics, physics and engineering, opening up a wide range of career paths.",
 		"TFM": "You learn about the structure of materials and how to develop and manufacture them, for applications such as aircraft, electronics and implants."
 	},
-	"pollIdRequired": "You must enter an ID to join."
+	"pollIdRequired": "You must enter an ID to join.",
+	"aboutIntro": "We are five students developing this application as a group project in user interface programming.",
+	"aboutIdeaTitle": "Our idea",
+	"aboutIdea": "We want to help upper secondary school students discover engineering programmes at Uppsala University through a shared quiz about their interests.",
+	"aboutUsageTitle": "How the app is used",
+	"aboutUsage": "A student ambassador starts the quiz, and participants answer on their own computers or phones. The class results update throughout the quiz and provide a starting point for discussing the programmes.",
+	"faqTitle": "Frequently asked questions",
+	"faqQ1": "How do I join?",
+	"faqA1": "Open the address shared by the ambassador, enter the quiz ID and type your name in the lobby. Then wait for the quiz to start.",
+	"faqQ2": "How do I answer the questions?",
+	"faqA2": "Use the answer buttons or swipe the card. Answer based on what you find interesting.",
+	"faqQ3": "Do I need prior knowledge of the subjects?",
+	"faqA3": "No prior knowledge is needed. Choose “Not sure” if you do not know how you feel about a subject.",
+	"faqQ4": "How is my match calculated?",
+	"faqA4": "Each answer contributes points to different programmes based on the question's weights. Your answers are combined to calculate an interest match.",
+	"faqQ5": "What can I use the results for?",
+	"faqA5": "Use the results as a starting point for exploring programmes and asking the student ambassador questions."
 }
