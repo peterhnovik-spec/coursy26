@@ -1,5 +1,5 @@
 <template>
-  <div>
+  <div class="lobby-page">
     <h1>{{ uiLabels.lobbyTitle }}</h1>
 
     <div v-if="!joined">
@@ -90,7 +90,8 @@ button {
   width: 100%;
 }
 
-div {
+.lobby-page {
+  width: 100%;
   max-width: 40rem;
   margin: 0 auto;
   padding: 2rem;
@@ -98,7 +99,7 @@ div {
   line-height: 1.5;
 }
 
-div>div {
+.lobby-page > div {
   padding: 1rem 0;
 }
 
@@ -170,5 +171,19 @@ div.waiting {
   background-color: var(--theme-bg-color);
   color: var(--theme-fg-color);
   font-size: 0.85rem;
+}
+
+@media (max-width: 30rem) {
+  .lobby-page {
+    padding: 1.5rem;
+  }
+
+  h1 {
+    font-size: 1.75rem;
+  }
+
+  div.waiting {
+    padding: 1rem;
+  }
 }
 </style>

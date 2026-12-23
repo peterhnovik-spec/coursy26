@@ -1,15 +1,8 @@
 <template>
-  <div
-    class="card"
-    :class="{ 'is-dragging': dragging, 'is-flying': flying }"
-    :style="cardStyle"
-    @pointerdown="start"
-    @pointermove="move"
-    @pointerup="end"
-    @pointercancel="end"
-  >
+  <div class="card" :class="{ 'is-dragging': dragging, 'is-flying': flying }" :style="cardStyle" @pointerdown="start"
+    @pointermove="move" @pointerup="end" @pointercancel="end">
     <slot />
-     <span class="stamp like" :style="{ opacity: likeOpacity }">♥</span>
+    <span class="stamp like" :style="{ opacity: likeOpacity }">♥</span>
     <span class="stamp nope" :style="{ opacity: nopeOpacity }">×</span>
     <span class="stamp unsure" :style="{ opacity: unsureOpacity }">?</span>
   </div>
@@ -44,17 +37,17 @@ export default {
     },
 
     likeOpacity() {
-  if (Math.abs(this.dx) < Math.abs(this.dy)) return 0;     
-  return Math.min(1, Math.max(0, this.dx / THRESHOLD));    
-},
-nopeOpacity() {
-  if (Math.abs(this.dx) < Math.abs(this.dy)) return 0;
-  return Math.min(1, Math.max(0, -this.dx / THRESHOLD));   
-},
-unsureOpacity() {
-  if (Math.abs(this.dx) > Math.abs(this.dy)) return 0;     
-  return Math.min(1, Math.max(0, this.dy / THRESHOLD));    
-},
+      if (Math.abs(this.dx) < Math.abs(this.dy)) return 0;
+      return Math.min(1, Math.max(0, this.dx / THRESHOLD));
+    },
+    nopeOpacity() {
+      if (Math.abs(this.dx) < Math.abs(this.dy)) return 0;
+      return Math.min(1, Math.max(0, -this.dx / THRESHOLD));
+    },
+    unsureOpacity() {
+      if (Math.abs(this.dx) > Math.abs(this.dy)) return 0;
+      return Math.min(1, Math.max(0, this.dy / THRESHOLD));
+    },
 
 
     cardStyle() {
@@ -124,7 +117,7 @@ unsureOpacity() {
 
       this._flyTimer = setTimeout(() => {
         this.$emit("swiped", dir);
-      }, 220);
+      }, 500);
     },
 
     onKeydown(e) {
@@ -163,8 +156,9 @@ unsureOpacity() {
 
 .card.is-flying {
   pointer-events: none;
-  transition: transform 0.22s ease-out, opacity 0.22s ease-out;
+  transition: transform 0.5s ease-out, opacity 0.5s ease-out;
 }
+
 .stamp {
   position: absolute;
   top: 1.5rem;
