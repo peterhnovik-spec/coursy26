@@ -113,6 +113,7 @@ export default {
   align-items: center;
   justify-content: center;
   text-align: center;
+  touch-action: none;
 }
 
 /* Gör att nästa kort skymtar under det främre */
@@ -178,5 +179,20 @@ button:hover .symbol {
 .icon {
   display: block;
   transform: translateY(-0.1rem);
+}
+
+@media (max-width: 30rem) {
+  .deck {
+    width: min(100%, 32dvh);
+    max-width: 16rem;
+  }
+
+  .question-card {
+    padding: 1rem;
+  }
+
+  p {
+    font-size: 1.125rem;
+  }
 }
 </style>

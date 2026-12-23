@@ -270,4 +270,12 @@ h1 {
     font-size: 2.5rem;
   }
 }
+
+@media (max-width: 30rem) {
+  .join-button {
+    min-height: 3rem;
+    padding: 0.75rem 1rem;
+    font-size: 1.125rem;
+  }
+}
 </style>

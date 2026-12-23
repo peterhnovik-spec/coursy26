@@ -183,4 +183,11 @@ h1 {
     padding: 0.75rem 1rem;
   }
 }
+
+@media (max-width: 30rem) {
+  h1 {
+    font-size: 1.5rem;
+    margin-bottom: 0.75rem;
+  }
+}
 </style>

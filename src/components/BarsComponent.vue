@@ -1,11 +1,19 @@
 <template>
   <div class="wrapper">
     <div class="bar-container" v-for="(item, index) in labels" v-bind:key="'a' + index">
-      <div class="bar" v-bind:style="{ height: (data?.[item] || 0) * scale + 'rem' }">
+      <div class="bar" :style="{
+        '--bar-height': (data?.[item] || 0) * scale + 'rem',
+        '--bar-width': (data?.[item] || 0) * scale / 12 * 100 + '%'}">
         <span> {{ data?.[item] || 0 }} </span>
       </div>
-      <div class="label" lang="sv">
-        {{ uiLabels.programNames?.[item] || item }}
+      <div class="label">
+        <template v-if="(uiLabels.programNames?.[item] || item) === 'Informationsteknologi'">
+          Informations-<br>teknologi
+        </template>
+
+        <template v-else>
+          {{ uiLabels.programNames?.[item] || item }}
+        </template>
       </div>
     </div>
   </div>
@@ -43,43 +51,48 @@ export default {
 <!-- Add "scoped" attribute to limit CSS to this component only -->
 <style scoped>
 .wrapper {
-  display: flex;
-  gap: 1rem;
-  padding-top: 2rem;
-  overflow-x: auto;
+  display: grid;
+  gap: 0.5rem;
+  width: 100%;
 }
 
 .bar-container {
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  flex: 1;
-  min-width: 7rem;
-  text-align: center;
+  display: grid;
+  grid-template-columns: 45% minmax(0, 1fr);
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.5rem 2rem 0.5rem 0;
+  border-bottom: 1px solid #dedede;
+}
+
+.bar-container:last-child {
+  border-bottom: none;
+}
+
+.label {
+  grid-column: 1;
+  grid-row: 1;
+  overflow-wrap: anywhere;
+  font-size: 0.875rem;
+  line-height: 1.4;
 }
 
 .bar {
+  grid-column: 2;
+  grid-row: 1;
   position: relative;
+  width: var(--bar-width);
+  height: 1rem;
+  border-radius: 0.25rem;
   background-color: var(--theme-bg-color);
-  border-radius: 0.5rem 0.5rem 0 0;
 }
 
 .bar span {
   position: absolute;
-  top: -1.75rem;
-  left: 0;
-  width: 100%;
+  top: 50%;
+  left: calc(100% + 0.5rem);
+  transform: translateY(-50%);
   color: var(--foreground-color);
-}
-
-.label {
-  height: 8rem;
-  margin-top: 0.75rem;
-  overflow-y: auto;
-  overflow-wrap: normal;
-  word-break: normal;
-  hyphens: none;
   font-size: 0.875rem;
-  line-height: 1.4;
 }
 </style>
