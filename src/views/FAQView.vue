@@ -1,8 +1,26 @@
 <template>
   <div class="info-layout">
-    <SiteHeader :ui-labels="uiLabels" @change-language="switchLanguage" />
+    <SiteHeader :ui-labels="uiLabels" collapsible @change-language="switchLanguage" />
 
     <main class="info-page">
+      <div class="page-actions">
+        <router-link class="back-home" to="/">
+          ← {{ uiLabels.backHome }}
+        </router-link>
+
+        <div class="language-switch">
+          <button type="button" :aria-pressed="lang === 'sv'" @click="switchLanguage('sv')">
+            SV
+          </button>
+
+          <span aria-hidden="true">|</span>
+
+          <button type="button" :aria-pressed="lang === 'en'" @click="switchLanguage('en')">
+            EN
+          </button>
+        </div>
+      </div>
+
       <h1>{{ uiLabels.faqTitle }}</h1>
 
       <details>
@@ -63,15 +81,10 @@ export default {
   },
 
   methods: {
-    switchLanguage() {
-      if (this.lang === "en") {
-        this.lang = "sv";
-      } else {
-        this.lang = "en";
-      }
-
-      localStorage.setItem("lang", this.lang);
-      socket.emit("getUILabels", this.lang);
+    switchLanguage(lang) {
+      this.lang = lang;
+      localStorage.setItem("lang", lang);
+      socket.emit("getUILabels", lang);
     }
   }
 };

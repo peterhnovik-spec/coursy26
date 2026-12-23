@@ -1,5 +1,4 @@
 <template>
-  <SiteHeader :ui-labels="uiLabels" @change-language="switchLanguage" />
   <div class="lobby-page">
     <h1>{{ uiLabels.lobbyTitle }}</h1>
 
@@ -28,14 +27,10 @@
 </template>
 
 <script>
-import SiteHeader from '@/components/SiteHeader.vue';
 import socket, { getParticipantId } from '@/socket';
 
 export default {
   name: 'LobbyView',
-  components: {
-    SiteHeader
-  },
   data: function () {
     return {
       userName: "",
@@ -66,17 +61,6 @@ export default {
     socket.off("startPoll", this.onStartPoll);
   },
   methods: {
-    switchLanguage() {
-      if (this.lang === "en") {
-        this.lang = "sv";
-      } else {
-        this.lang = "en";
-      }
-
-      localStorage.setItem("lang", this.lang);
-      socket.emit("getUILabels", this.lang);
-    },
-    
     participateInPoll: function () {
       if (!this.userName.trim()) return;
       socket.emit("participateInPoll", {
@@ -90,6 +74,7 @@ export default {
   }
 }
 </script>
+
 
 <style scoped>
 h1 {

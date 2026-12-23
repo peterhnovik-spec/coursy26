@@ -4,10 +4,20 @@
       <router-link to="/" class="home-link">
         ← {{ uiLabels.backHome || 'Tillbaka till startsidan' }}
       </router-link>
-      <button type="button" class="language-button" @click="switchLanguage">
-        {{ uiLabels.changeLanguage }}
-      </button>
+
+      <div class="language-switch">
+        <button type="button" :aria-pressed="lang === 'sv'" @click="switchLanguage('sv')">
+          SV
+        </button>
+
+        <span aria-hidden="true">|</span>
+
+        <button type="button" :aria-pressed="lang === 'en'" @click="switchLanguage('en')">
+          EN
+        </button>
+      </div>
     </div>
+
     <h1>{{ uiLabels.resultsTitle }}</h1> <!-- Resultat -->
 
     <section v-if="personalTop3.length > 0" class="personal-result">
@@ -127,15 +137,10 @@ export default {
     selectProgram(index) {
       this.selectedIndex = index;
     },
-    switchLanguage() {
-      if (this.lang === "en") {
-        this.lang = "sv";
-      } else {
-        this.lang = "en";
-      }
-
-      localStorage.setItem("lang", this.lang);
-      socket.emit("getUILabels", this.lang);
+    switchLanguage(lang) {
+      this.lang = lang;
+      localStorage.setItem("lang", lang);
+      socket.emit("getUILabels", lang);
     }
   },
 

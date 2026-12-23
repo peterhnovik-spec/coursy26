@@ -1,31 +1,20 @@
 <template>
   <div class="start-layout">
-    <header class="topbar">
-      <div class="brand-header">
-        <button class="menu-toggle" type="button" :aria-expanded="!hideNav" :aria-label="uiLabels.menu"
-          @click="toggleNav">
-          {{ hideNav ? '☰' : '✕' }}
+    <SiteHeader :ui-labels="uiLabels" collapsible @change-language="switchLanguage" />
+
+    <div class="start-language">
+      <div class="language-switch">
+        <button type="button" :aria-pressed="lang === 'sv'" @click="switchLanguage('sv')">
+          SV
         </button>
 
-        <div>
-          <p class="brand-name">{{ uiLabels.brandName }}</p>
-          <p class="brand-subtitle">{{ uiLabels.brandSubject }}</p>
-        </div>
+        <span aria-hidden="true">|</span>
+
+        <button type="button" :aria-pressed="lang === 'en'" @click="switchLanguage('en')">
+          EN
+        </button>
       </div>
-
-      <ResponsiveNav class="topbar-nav" :hideNav="hideNav">
-        <button type="button" @click="switchLanguage">
-          {{ uiLabels.changeLanguage }}
-        </button>
-
-        <router-link to="/create/">
-          {{ uiLabels.createPoll }}
-        </router-link>
-
-        <router-link to="/about">{{ uiLabels.about }}</router-link>
-        <router-link to="/faq">FAQ</router-link>
-      </ResponsiveNav>
-    </header>
+    </div>
 
     <main class="content-panel">
       <div class="intro">
@@ -62,13 +51,13 @@
 
 
 <script>
-import ResponsiveNav from '@/components/ResponsiveNav.vue';
+import SiteHeader from '@/components/SiteHeader.vue';
 import socket from '@/socket';
 
 export default {
   name: 'StartView',
   components: {
-    ResponsiveNav
+    SiteHeader
   },
   data: function () {
     return {
@@ -76,7 +65,6 @@ export default {
       newPollId: "",
       showIdError: false,
       lang: localStorage.getItem("lang") || "en",
-      hideNav: true
     }
   },
   created: function () {
@@ -99,25 +87,23 @@ export default {
 
       this.$router.push("/lobby/" + encodeURIComponent(id));
     },
-    switchLanguage: function () {
-      if (this.lang === "en") {
-        this.lang = "sv"
-      }
-      else {
-        this.lang = "en"
-      }
-      localStorage.setItem("lang", this.lang);
-      socket.emit("getUILabels", this.lang);
+    switchLanguage(lang) {
+      this.lang = lang;
+      localStorage.setItem("lang", lang);
+      socket.emit("getUILabels", lang);
     },
-    toggleNav: function () {
-      this.hideNav = !this.hideNav;
-    }
   }
 }
 </script>
 
 
 <style scoped>
+.start-language {
+  display: flex;
+  justify-content: flex-end;
+  padding: 1rem 1.5rem;
+}
+
 .error-message {
   color: var(--theme-bg-color);
   font-size: 1rem;
@@ -135,43 +121,8 @@ button.join-button {
   min-height: 100vh;
 }
 
-.topbar {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: center;
-  gap: 1rem;
-  padding: 1rem 2rem;
-  background-color: var(--theme-bg-color);
-  color: var(--theme-fg-color);
-}
-
-.brand-header {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-}
-
 .brand-header p {
   margin: 0;
-}
-
-.brand-name {
-  font-family: 'Source Serif 4', Georgia, serif;
-  font-size: 1.5rem;
-}
-
-.brand-subtitle {
-  font-size: 0.75rem;
-}
-
-.menu-toggle {
-  display: none;
-  border: none;
-  background: none;
-  color: inherit;
-  font-size: 1.5rem;
-  cursor: pointer;
 }
 
 .content-panel {
@@ -242,30 +193,26 @@ h1 {
 
 /* Länkarna på en rad på större skärmar */
 @media (min-width: 50.0625rem) {
+  .topbar {
+    padding: 0 2rem;
+    align-items: stretch;
+  }
 
-  .topbar-nav,
-  .topbar-nav :deep(ul) {
+  .brand-header {
+    padding: 1rem 0;
+  }
+
+  .topbar-nav :deep(a),
+  .topbar-nav :deep(button) {
     display: flex;
-    flex-direction: row;
     align-items: center;
-    gap: 1.5rem;
-    margin: 0;
+    padding: 1rem 1.5rem;
+    ;
+    border-radius: 0;
   }
 }
 
 @media (max-width: 50rem) {
-  .topbar {
-    padding: 1rem 1.5rem;
-  }
-
-  .menu-toggle {
-    display: block;
-  }
-
-  .topbar-nav {
-    width: 100%;
-  }
-
   h1 {
     font-size: 2.5rem;
   }

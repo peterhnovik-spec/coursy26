@@ -1,8 +1,26 @@
 <template>
   <div class="create-layout">
-    <SiteHeader :ui-labels="uiLabels" @change-language="switchLanguage" />
+    <SiteHeader :ui-labels="uiLabels" collapsible @change-language="switchLanguage" />
 
     <main>
+      <div class="page-actions">
+        <router-link class="back-home" to="/">
+          ← {{ uiLabels.backHome }}
+        </router-link>
+
+        <div class="language-switch">
+          <button type="button" :aria-pressed="lang === 'sv'" @click="switchLanguage('sv')">
+            SV
+          </button>
+
+          <span aria-hidden="true">|</span>
+
+          <button type="button" :aria-pressed="lang === 'en'" @click="switchLanguage('en')">
+            EN
+          </button>
+        </div>
+      </div>
+
       <h1>{{ uiLabels.createTitle }}</h1> <!-- Skapa omröstning -->
 
       <section>
@@ -80,14 +98,10 @@ export default {
   },
 
   methods: {
-    switchLanguage: function () {
-      if (this.lang === "en") {
-        this.lang = "sv";
-      } else {
-        this.lang = "en";
-      }
-      localStorage.setItem("lang", this.lang);
-      socket.emit("getUILabels", this.lang);
+    switchLanguage(lang) {
+      this.lang = lang;
+      localStorage.setItem("lang", lang);
+      socket.emit("getUILabels", lang);
     },
 
     createPoll: function () {
@@ -106,9 +120,28 @@ export default {
 
 <style scoped>
 .create-layout {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   min-height: 100vh;
+}
+
+.create-layout>.site-header {
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-start;
+  padding: 3rem;
+}
+
+.create-layout :deep(nav) {
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0;
+}
+
+main {
+  min-width: 0;
+  box-sizing: border-box;
 }
 
 .language-button {
@@ -173,7 +206,6 @@ input {
 }
 
 button {
-  border: 1px solid var(--theme-bg-color);
   cursor: pointer;
 }
 
@@ -183,7 +215,13 @@ main a {
 
 @media (max-width: 50rem) {
   .create-layout {
-    grid-template-columns: 1fr;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .create-layout>.site-header {
+    flex-shrink: 0;
+    padding: 1rem 1.5rem;
   }
 
   aside,
@@ -218,5 +256,18 @@ main a {
   background-color: var(--theme-bg-color);
   color: var(--theme-fg-color);
   font-size: 0.95rem;
+}
+
+@media (min-width: 50.0625rem) {
+  .create-layout :deep(nav) {
+    flex-wrap: nowrap;
+  }
+
+  .create-layout :deep(nav a),
+  .create-layout :deep(nav button) {
+    padding: 1rem 0.5rem;
+    white-space: nowrap;
+    border-radius: 0.5rem;
+  }
 }
 </style>

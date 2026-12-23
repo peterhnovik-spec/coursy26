@@ -11,9 +11,18 @@
           ← {{ uiLabels.backHome }}
         </router-link>
 
-        <button type="button" class="language-button" @click="switchLanguage">
-          {{ uiLabels.changeLanguage }}
-        </button>
+        <div class="language-switch">
+          <button type="button" :aria-pressed="lang === 'sv'" @click="switchLanguage('sv')">
+            SV
+          </button>
+
+          <span aria-hidden="true">|</span>
+
+          <button type="button" :aria-pressed="lang === 'en'" @click="switchLanguage('en')">
+            EN
+          </button>
+        </div>
+
       </div>
     </header>
 
@@ -69,15 +78,10 @@ export default {
     socket.off("uiLabels", this._onUiLabels);
   },
   methods: {
-    switchLanguage: function () {
-      if (this.lang === "en") {
-        this.lang = "sv";
-      } else {
-        this.lang = "en";
-      }
-
-      localStorage.setItem("lang", this.lang);
-      socket.emit("getUILabels", this.lang);
+    switchLanguage(lang) {
+      this.lang = lang;
+      localStorage.setItem("lang", lang);
+      socket.emit("getUILabels", lang);
     },
 
     submitAnswer: function (answer) {
@@ -167,6 +171,16 @@ h1 {
   width: 100%;
   max-width: 48rem;
   font-size: 1.5rem;
+}
+
+.header-actions .language-switch {
+  color: var(--theme-fg-color);
+}
+
+.header-actions .language-switch button:hover,
+.header-actions .language-switch button:focus-visible,
+.header-actions .language-switch button[aria-pressed="true"] {
+  color: var(--theme-bg-color);
 }
 
 @media (max-width: 50rem) {
