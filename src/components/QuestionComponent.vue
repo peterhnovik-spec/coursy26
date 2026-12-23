@@ -77,6 +77,7 @@ export default {
 };
 </script>
 
+
 <style scoped>
 .deck {
   display: grid;
@@ -148,6 +149,7 @@ button {
   font-size: 1rem;
   font-weight: 500;
   cursor: pointer;
+  white-space: nowrap;
 }
 
 .symbol {

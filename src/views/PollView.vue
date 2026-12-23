@@ -7,11 +7,13 @@
       </div>
 
       <div class="header-actions">
+        <router-link to="/">
+          ← {{ uiLabels.backHome }}
+        </router-link>
+
         <button type="button" class="language-button" @click="switchLanguage">
           {{ uiLabels.changeLanguage }}
         </button>
-
-        <router-link to="/">← {{ uiLabels.backHome }}</router-link>
       </div>
     </header>
 
