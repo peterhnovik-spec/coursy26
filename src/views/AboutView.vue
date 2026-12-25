@@ -1,40 +1,78 @@
 <template>
   <div class="info-layout">
-    <header class="topbar">
-      <div>
-        <p class="brand-name">UPPSALA UNIVERSITET</p>
-        <p class="brand-sub">INGENJÖRSVETENSKAP</p>
-      </div>
-
-      <router-link class="back-button" to="/">← Till startsidan</router-link>
-    </header>
+    <SiteHeader :ui-labels="uiLabels" collapsible @change-language="switchLanguage" />
 
     <main class="info-page">
-      <h1>Om oss</h1>
 
-      <p>
-        Vi är fem studenter som utvecklar den här applikationen
-        som ett grupparbete inom gränssnittsprogrammering.
-      </p>
+      <div class="page-actions">
+        <router-link class="back-home" to="/">
+          ← {{ uiLabels.backHome }}
+        </router-link>
 
-      <h2>Vår idé</h2>
+        <div class="language-switch">
+          <button type="button" :aria-pressed="lang === 'sv'" @click="switchLanguage('sv')">
+            SV
+          </button>
 
-      <p>
-        Vi vill hjälpa gymnasieelever att upptäcka civilingenjörsprogram
-        vid Uppsala universitet genom ett gemensamt intressequiz.
-      </p>
+          <span aria-hidden="true">|</span>
 
-      <h2>Så används appen</h2>
+          <button type="button" :aria-pressed="lang === 'en'" @click="switchLanguage('en')">
+            EN
+          </button>
+        </div>
+      </div>
 
-      <p>
-        En studentambassadör startar quizet och deltagarna svarar
-        från sina egna datorer eller mobiler. Klassens resultat
-        uppdateras under tiden och blir ett underlag för samtal
-        om utbildningarna.
-      </p>
+      <h1>{{ uiLabels.about }}</h1>
+
+      <p>{{ uiLabels.aboutIntro }}</p>
+
+      <h2>{{ uiLabels.aboutIdeaTitle }}</h2>
+      <p>{{ uiLabels.aboutIdea }}</p>
+
+      <h2>{{ uiLabels.aboutUsageTitle }}</h2>
+      <p>{{ uiLabels.aboutUsage }}</p>
     </main>
   </div>
 </template>
+
+<script>
+import SiteHeader from '@/components/SiteHeader.vue';
+import socket from '@/socket';
+
+export default {
+  components: {
+    SiteHeader
+  },
+  data() {
+    return {
+      lang: localStorage.getItem("lang") || "en",
+      uiLabels: {}
+    };
+  },
+
+  created() {
+    this.onUiLabels = labels => {
+      this.uiLabels = labels;
+    };
+
+    socket.on("uiLabels", this.onUiLabels);
+    socket.emit("getUILabels", this.lang);
+  },
+
+  beforeUnmount() {
+    socket.off("uiLabels", this.onUiLabels);
+  },
+
+  methods: {
+    switchLanguage(lang) {
+      this.lang = lang;
+      localStorage.setItem("lang", lang);
+      socket.emit("getUILabels", lang);
+    }
+  }
+};
+</script>
+
 
 <style scoped>
 .info-layout {
@@ -96,7 +134,6 @@
   margin: 0 auto;
   padding: 2rem 1.5rem 3rem;
   line-height: 1.6;
-  font-size: 1.125rem;
 }
 
 h1 {
@@ -125,5 +162,17 @@ p {
   h1 {
     font-size: 2.5rem;
   }
+}
+
+.header-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+}
+
+button.back-button {
+  font: inherit;
+  font-weight: 600;
 }
 </style>

@@ -1,23 +1,26 @@
 <template>
   <div class="create-layout">
-    <header class="topbar">
-      <div>
-        <p class="brand-name"> {{ uiLabels.brandName }}</p> <!-- UPPSALA UNIVERSITET -->
-        <p class="brand-sub"> {{ uiLabels.brandSubject }}</p> <!-- INGENJÖRSVETENSKAP -->
-      </div>
-
-      <div class="topbar-actions">
-        <button type="button" class="language-button" @click="switchLanguage">
-          {{ uiLabels.changeLanguage }} <!-- byt språk -->
-        </button>
-
-        <router-link class="back-button" to="/">
-          ← {{ uiLabels.backHome }} <!-- Till startsidan -->
-        </router-link>
-      </div>
-    </header>
+    <SiteHeader :ui-labels="uiLabels" collapsible @change-language="switchLanguage" />
 
     <main>
+      <div class="page-actions">
+        <router-link class="back-home" to="/">
+          ← {{ uiLabels.backHome }}
+        </router-link>
+
+        <div class="language-switch">
+          <button type="button" :aria-pressed="lang === 'sv'" @click="switchLanguage('sv')">
+            SV
+          </button>
+
+          <span aria-hidden="true">|</span>
+
+          <button type="button" :aria-pressed="lang === 'en'" @click="switchLanguage('en')">
+            EN
+          </button>
+        </div>
+      </div>
+
       <h1>{{ uiLabels.createTitle }}</h1> <!-- Skapa omröstning -->
 
       <section>
@@ -57,10 +60,12 @@
 </template>
 
 <script>
+import SiteHeader from '@/components/SiteHeader.vue';
 import socket from '@/socket';
 
 export default {
   name: 'CreateView',
+  components: { SiteHeader },
   data: function () {
     return {
       lang: localStorage.getItem("lang") || "en",
@@ -93,14 +98,10 @@ export default {
   },
 
   methods: {
-    switchLanguage: function () {
-      if (this.lang === "en") {
-        this.lang = "sv";
-      } else {
-        this.lang = "en";
-      }
-      localStorage.setItem("lang", this.lang);
-      socket.emit("getUILabels", this.lang);
+    switchLanguage(lang) {
+      this.lang = lang;
+      localStorage.setItem("lang", lang);
+      socket.emit("getUILabels", lang);
     },
 
     createPoll: function () {
@@ -118,9 +119,18 @@ export default {
 </script>
 
 <style scoped>
+.language-button {
+  margin-top: 1.5rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid white;
+  border-radius: 0.5rem;
+  background-color: transparent;
+  color: white;
+}
+
 .create-layout {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
   min-height: 100vh;
 }
 
@@ -236,15 +246,28 @@ input {
   text-align: center;
 }
 
-main button {
-  min-height: 4rem;
+button {
   border: 1px solid var(--theme-bg-color);
-  font-size: 1.25rem;
   cursor: pointer;
 }
 
 main a {
   color: var(--theme-bg-color);
+}
+
+@media (max-width: 50rem) {
+  .create-layout {
+    grid-template-columns: 1fr;
+  }
+
+  aside,
+  main {
+    padding: 1.5rem;
+  }
+
+  h1 {
+    font-size: 2.5rem;
+  }
 }
 
 .participants-box {
@@ -272,13 +295,4 @@ main a {
   font-size: 0.95rem;
 }
 
-@media (max-width: 50rem) {
-  .topbar {
-    padding: 1rem 1.5rem;
-  }
-
-  h1 {
-    font-size: 2.5rem;
-  }
-}
 </style>
