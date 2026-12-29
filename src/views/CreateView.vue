@@ -1,6 +1,6 @@
 <template>
   <div class="create-layout">
-    <SiteHeader :ui-labels="uiLabels" collapsible @change-language="switchLanguage" />
+    <SiteHeader :ui-labels="uiLabels" collapsible />
 
     <main>
       <div class="page-actions">
@@ -70,7 +70,6 @@ export default {
     return {
       lang: localStorage.getItem("lang") || "en",
       pollId: "",
-      pollData: {},
       participants: [],
       pollCreated: false,
       uiLabels: {},
@@ -80,7 +79,6 @@ export default {
   created: function () {
     this._onUiLabels = labels => { this.uiLabels = labels; };
     this._onPollData = data => {
-      this.pollData = data || {};
       this.participants = data?.participants || [];
     };
     this._onParticipants = p => { this.participants = p || []; };
@@ -144,33 +142,6 @@ main {
   box-sizing: border-box;
 }
 
-.language-button {
-  margin-top: 1.5rem;
-  padding: 0.75rem 1rem;
-  border: 1px solid white;
-  border-radius: 0.5rem;
-  background-color: transparent;
-  color: white;
-}
-
-
-aside {
-  padding: 3rem;
-  background-color: var(--theme-bg-color);
-  color: var(--theme-fg-color);
-}
-
-.brand-name {
-  font-family: 'Source Serif 4', Georgia, serif;
-  font-size: 1.5rem;
-}
-
-aside a {
-  display: block;
-  margin-top: 2rem;
-  color: inherit;
-}
-
 main {
   width: 100%;
   max-width: 40rem;
@@ -224,7 +195,6 @@ main a {
     padding: 1rem 1.5rem;
   }
 
-  aside,
   main {
     padding: 1.5rem;
   }

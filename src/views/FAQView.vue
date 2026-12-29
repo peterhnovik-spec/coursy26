@@ -1,6 +1,6 @@
 <template>
   <div class="info-layout">
-    <SiteHeader :ui-labels="uiLabels" collapsible @change-language="switchLanguage" />
+    <SiteHeader :ui-labels="uiLabels" collapsible />
 
     <main class="info-page">
       <div class="page-actions">
@@ -97,51 +97,6 @@ export default {
   min-height: 100vh;
 }
 
-.topbar {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: center;
-  gap: 1rem;
-  padding: 1rem 2rem;
-  background-color: var(--theme-bg-color);
-  color: var(--theme-fg-color);
-}
-
-.topbar p {
-  margin: 0;
-}
-
-.brand-name {
-  font-family: 'Source Serif 4', Georgia, serif;
-  font-size: 1.5rem;
-}
-
-.brand-sub {
-  font-size: 0.75rem;
-}
-
-.back-button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 2.75rem;
-  padding: 0.5rem 1.25rem;
-  border: 2px solid var(--theme-fg-color);
-  border-radius: 0.5rem;
-  background-color: var(--theme-fg-color);
-  color: var(--theme-bg-color);
-  font-weight: 600;
-  text-decoration: none;
-  cursor: pointer;
-}
-
-.back-button:hover,
-.back-button:focus-visible {
-  background-color: transparent;
-  color: var(--theme-fg-color);
-}
-
 .info-page {
   box-sizing: border-box;
   flex: 1;
@@ -174,24 +129,8 @@ details p {
 }
 
 @media (max-width: 50rem) {
-  .topbar {
-    padding: 1rem 1.5rem;
-  }
-
   h1 {
     font-size: 2.5rem;
   }
-}
-
-.header-actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 1rem;
-}
-
-button.back-button {
-  font: inherit;
-  font-weight: 600;
 }
 </style>
