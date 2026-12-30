@@ -66,15 +66,12 @@ export default {
   },
   created: function () {
     this.pollId = this.$route.params.id;
-    this._onSubmittedAnswers = answers => { this.submittedAnswers = answers || {}; };
     this._onUiLabels = labels => { this.uiLabels = labels; };
-    socket.on("submittedAnswersUpdate", this._onSubmittedAnswers);
     socket.on("uiLabels", this._onUiLabels);
     socket.emit("getUILabels", this.lang);
     socket.emit("joinPoll", this.pollId);
   },
   beforeUnmount: function () {
-    socket.off("submittedAnswersUpdate", this._onSubmittedAnswers);
     socket.off("uiLabels", this._onUiLabels);
   },
   methods: {
@@ -110,16 +107,6 @@ export default {
   flex-wrap: wrap;
   align-items: center;
   gap: 1.5rem;
-}
-
-.language-button {
-  padding: 0.75rem 1rem;
-  border: 1px solid white;
-  border-radius: 0.5rem;
-  background-color: transparent;
-  color: white;
-  font: inherit;
-  cursor: pointer;
 }
 
 .poll-layout {

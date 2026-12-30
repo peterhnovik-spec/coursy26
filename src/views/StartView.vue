@@ -1,6 +1,6 @@
 <template>
   <div class="start-layout">
-    <SiteHeader :ui-labels="uiLabels" collapsible @change-language="switchLanguage" />
+    <SiteHeader :ui-labels="uiLabels" collapsible />
 
     <div class="start-language">
       <div class="language-switch">
@@ -121,10 +121,6 @@ button.join-button {
   min-height: 100vh;
 }
 
-.brand-header p {
-  margin: 0;
-}
-
 .content-panel {
   flex: 1;
   display: flex;
@@ -189,27 +185,6 @@ h1 {
   margin-top: 4rem;
   font-family: 'Source Serif 4', Georgia, serif;
   font-size: 1.4375rem;
-}
-
-/* Länkarna på en rad på större skärmar */
-@media (min-width: 50.0625rem) {
-  .topbar {
-    padding: 0 2rem;
-    align-items: stretch;
-  }
-
-  .brand-header {
-    padding: 1rem 0;
-  }
-
-  .topbar-nav :deep(a),
-  .topbar-nav :deep(button) {
-    display: flex;
-    align-items: center;
-    padding: 1rem 1.5rem;
-    ;
-    border-radius: 0;
-  }
 }
 
 @media (max-width: 50rem) {

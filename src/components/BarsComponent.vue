@@ -2,7 +2,6 @@
   <div class="wrapper">
     <div class="bar-container" v-for="(item, index) in labels" v-bind:key="'a' + index">
       <div class="bar" :style="{
-        '--bar-height': (data?.[item] || 0) * scale + 'rem',
         '--bar-width': (data?.[item] || 0) * scale / 12 * 100 + '%'}">
         <span> {{ data?.[item] || 0 }} </span>
       </div>

@@ -125,14 +125,6 @@ export default {
       }
     }
   },
-  computed: {
-    selectedProgram() {
-      return this.personalTop3[this.selectedIndex];
-    },
-    topProgramInfo() {
-      return programInfo[this.selectedProgram?.code] || null;
-    }
-  },
   methods: {
     selectProgram(index) {
       this.selectedIndex = index;
@@ -209,10 +201,6 @@ button.runner-card {
   margin-top: 1rem;
 }
 
-.program-info h3 {
-  margin: 0 0 0.75rem;
-}
-
 .runner-card[aria-expanded="true"] {
   border-color: var(--theme-bg-color);
 }
@@ -220,16 +208,6 @@ button.runner-card {
 .language-controls {
   max-width: 36rem;
   margin: 0 auto 1rem;
-}
-
-.language-button {
-  padding: 0.75rem 1rem;
-  border: 1px solid var(--theme-bg-color);
-  border-radius: 0.5rem;
-  background-color: white;
-  color: var(--theme-bg-color);
-  font: inherit;
-  cursor: pointer;
 }
 
 .result-page {
@@ -267,11 +245,6 @@ p {
   text-transform: uppercase;
   letter-spacing: 0.08em;
   opacity: 0.9;
-}
-
-.top-card h2 {
-  margin: 0.5rem 0;
-  font-size: 1.75rem;
 }
 
 .match-percent {

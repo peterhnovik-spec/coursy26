@@ -1,6 +1,6 @@
 <template>
   <div class="create-layout">
-    <SiteHeader :ui-labels="uiLabels" collapsible @change-language="switchLanguage" />
+    <SiteHeader :ui-labels="uiLabels" collapsible />
 
     <main>
       <div class="page-actions">
@@ -70,7 +70,6 @@ export default {
     return {
       lang: localStorage.getItem("lang") || "en",
       pollId: "",
-      pollData: {},
       participants: [],
       pollCreated: false,
       uiLabels: {},
@@ -80,7 +79,6 @@ export default {
   created: function () {
     this._onUiLabels = labels => { this.uiLabels = labels; };
     this._onPollData = data => {
-      this.pollData = data || {};
       this.participants = data?.participants || [];
     };
     this._onParticipants = p => { this.participants = p || []; };
@@ -119,89 +117,29 @@ export default {
 </script>
 
 <style scoped>
-.language-button {
-  margin-top: 1.5rem;
-  padding: 0.75rem 1rem;
-  border: 1px solid white;
-  border-radius: 0.5rem;
-  background-color: transparent;
-  color: white;
-}
-
 .create-layout {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   min-height: 100vh;
 }
 
-.topbar {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: center;
-  gap: 1rem;
-  padding: 1rem 2rem;
-  background-color: var(--theme-bg-color);
-  color: var(--theme-fg-color);
+.create-layout>.site-header {
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-start;
+  padding: 3rem;
 }
 
-.topbar p {
-  margin: 0;
-}
-
-.brand-name {
-  font-family: 'Source Serif 4', Georgia, serif;
-  font-size: 1.5rem;
-}
-
-.brand-sub {
-  font-size: 0.75rem;
-}
-
-.topbar-actions {
-  display: flex;
+.create-layout :deep(nav) {
+  flex-direction: row;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.75rem;
+  gap: 0;
 }
 
-.language-button,
-.back-button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 2.75rem;
-  padding: 0.5rem 1.25rem;
-  border: 2px solid var(--theme-fg-color);
-  border-radius: 0.5rem;
-  font-size: 1rem;
-  font-weight: 600;
-  text-decoration: none;
-  cursor: pointer;
-}
-
-/* Tillbaka-knappen: ifylld */
-.back-button {
-  background-color: var(--theme-fg-color);
-  color: var(--theme-bg-color);
-}
-
-.back-button:hover,
-.back-button:focus-visible {
-  background-color: transparent;
-  color: var(--theme-fg-color);
-}
-
-/* Språkknappen: kontur */
-.language-button {
-  background-color: transparent;
-  color: var(--theme-fg-color);
-}
-
-.language-button:hover,
-.language-button:focus-visible {
-  background-color: var(--theme-fg-color);
-  color: var(--theme-bg-color);
+main {
+  min-width: 0;
+  box-sizing: border-box;
 }
 
 main {
@@ -260,7 +198,6 @@ main a {
     grid-template-columns: 1fr;
   }
 
-  aside,
   main {
     padding: 1.5rem;
   }

@@ -46,8 +46,7 @@ export default {
         return {
             hideNav: true
         };
-    },
-    emits: ['change-language']
+    }
 };
 </script>
 
@@ -111,28 +110,6 @@ export default {
   font: inherit;
   font-size: 1.5rem;
   cursor: pointer;
-}
-
-.language-switch {
-  display: flex;
-  align-items: center;
-  white-space: nowrap;
-}
-
-.language-switch button {
-  padding: 0.5rem 0.75rem;
-  border: none;
-  border-radius: 0.5rem;
-  background: transparent;
-  color: inherit;
-  font: inherit;
-  cursor: pointer;
-}
-
-.language-switch button:hover,
-.language-switch button:focus-visible {
-  background-color: var(--background-color);
-  color: var(--theme-bg-color);
 }
 
 @media (max-width: 50rem) {
